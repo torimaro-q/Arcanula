@@ -1,0 +1,103 @@
+{
+  "library": "Arcanula.ShaderLibrary",
+  "version": "0.1.0",
+  "apiVersion": 1,
+  "renderSettings": "render-settings.json",
+  "shaders": [
+    {
+      "id": "compute.copy",
+      "name": "Copy values",
+      "category": "compute",
+      "type": "compute",
+      "source": "shaders/compute/copy.comp",
+      "entryPoint": "main",
+      "workGroup": [64, 1, 1],
+      "resources": [
+        { "name": "InputData", "type": "ssbo", "binding": 0, "access": "read" },
+        { "name": "OutputData", "type": "ssbo", "binding": 1, "access": "write" }
+      ]
+    },
+    {
+      "id": "render.fullscreen",
+      "name": "Fullscreen color",
+      "category": "render",
+      "type": "program",
+      "stages": [
+        { "type": "vertex", "source": "shaders/render/fullscreen.vert" },
+        { "type": "fragment", "source": "shaders/render/fullscreen.frag" }
+      ]
+    },
+    {
+      "id": "effect.ripple",
+      "name": "Cell ripple",
+      "description": "Ripples spread from the result cell / 結果セルから広がる波紋",
+      "category": "effect",
+      "type": "program",
+      "resourceProfile": "worksheet",
+      "fragment": "shaders/effects/ripple.frag"
+    },
+    {
+      "id": "effect.converge",
+      "name": "Converging light",
+      "description": "Blue light flows from the referenced cells to the result / 参照セルから集まる青い光",
+      "category": "effect",
+      "type": "program",
+      "resourceProfile": "worksheetWithSources",
+      "fragment": "shaders/effects/converge.frag"
+    },
+    {
+      "id": "effect.lightning",
+      "name": "Decision lightning",
+      "description": "Yellow lightning strikes from the cell that controls the branch / 条件セルから走る黄色い電撃",
+      "category": "effect",
+      "type": "program",
+      "resourceProfile": "worksheetWithSources",
+      "fragment": "shaders/effects/lightning.frag"
+    },
+    {
+      "id": "effect.mean",
+      "name": "Mean waves",
+      "description": "Green waves travel from the referenced cells to the result / 参照セルから届く緑の波",
+      "category": "effect",
+      "type": "program",
+      "resourceProfile": "worksheetWithSources",
+      "fragment": "shaders/effects/mean.frag"
+    },
+    {
+      "id": "effect.frost",
+      "name": "Frost crystals",
+      "description": "Ice crystals converge from the referenced cells / 参照セルから集まる氷の結晶",
+      "category": "effect",
+      "type": "program",
+      "resourceProfile": "worksheetWithSources",
+      "fragment": "shaders/effects/frost.frag"
+    },
+    {
+      "id": "effect.mirror",
+      "name": "Mirror flash",
+      "description": "Violet flashes meet from opposite sides / 左右から重なる紫の閃光",
+      "category": "effect",
+      "type": "program",
+      "resourceProfile": "worksheet",
+      "fragment": "shaders/effects/mirror.frag"
+    },
+    {
+      "id": "effect.orbit",
+      "name": "Orbital dial",
+      "description": "Amber light sweeps around a dial / 目盛りを巡る琥珀色の光",
+      "category": "effect",
+      "type": "program",
+      "resourceProfile": "worksheet",
+      "fragment": "shaders/effects/orbit.frag"
+    },
+    {
+      "id": "effect.radical",
+      "name": "Unfolding squares",
+      "description": "Jade squares spin and unfold / 回転しながら開く翡翠色の正方形",
+      "category": "effect",
+      "type": "program",
+      "resourceProfile": "worksheet",
+      "fragment": "shaders/effects/radical.frag"
+    }
+  ]
+}

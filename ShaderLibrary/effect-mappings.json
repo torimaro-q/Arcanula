@@ -1,0 +1,10 @@
+[
+  {"FunctionName": "SUM", "ShaderID": "effect.converge"},
+  {"FunctionName": "AVERAGE", "ShaderID": "effect.mean"},
+  {"FunctionName": "IF", "ShaderID": "effect.lightning"},
+  {"FunctionName": "MAX", "ShaderID": "effect.ripple"},
+  {"FunctionName": "MIN", "ShaderID": "effect.frost"},
+  {"FunctionName": "ABS", "ShaderID": "effect.mirror"},
+  {"FunctionName": "ROUND", "ShaderID": "effect.orbit"},
+  {"FunctionName": "SQRT", "ShaderID": "effect.radical"}
+]

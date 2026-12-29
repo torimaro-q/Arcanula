@@ -1,0 +1,18 @@
+# Excel workbooks, including custom build names, and Office owner files
+*.xlsm
+~$*
+/build/
+
+# Local design notes
+/docs/local/
+
+# Local development
+*.log
+__pycache__/
+*.py[cod]
+.venv/
+.env
+.env.*
+!.env.example
+Thumbs.db
+.DS_Store

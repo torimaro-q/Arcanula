@@ -1,0 +1,24 @@
+{
+  "worksheet": {
+    "vertex": "shaders/render/fullscreen.vert",
+    "resources": [
+      { "name": "uResolution", "type": "uniform", "binding": 0, "access": "read" },
+      { "name": "uOrigin", "type": "uniform", "binding": 1, "access": "read" },
+      { "name": "uProgress", "type": "uniform", "binding": 2, "access": "read" },
+      { "name": "uSheetMode", "type": "uniform", "binding": 3, "access": "read" },
+      { "name": "uSheet", "type": "texture2d", "binding": 0, "access": "read" }
+    ]
+  },
+  "worksheetWithSources": {
+    "vertex": "shaders/render/fullscreen.vert",
+    "resources": [
+      { "name": "uResolution", "type": "uniform", "binding": 0, "access": "read" },
+      { "name": "uOrigin", "type": "uniform", "binding": 1, "access": "read" },
+      { "name": "uProgress", "type": "uniform", "binding": 2, "access": "read" },
+      { "name": "uSheetMode", "type": "uniform", "binding": 3, "access": "read" },
+      { "name": "uSheet", "type": "texture2d", "binding": 0, "access": "read" },
+      { "name": "uSourceCount", "type": "uniform", "binding": 4, "access": "read" },
+      { "name": "uSources", "type": "uniform", "binding": 5, "access": "read" }
+    ]
+  }
+}

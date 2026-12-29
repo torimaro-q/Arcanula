@@ -1,0 +1,8 @@
+{
+  "maxEffects": 3,
+  "frameCount": 50,
+  "fps": 60,
+  "spellFadeInEnd": 0.13,
+  "spellFadeOutStart": 0.55,
+  "sourceMargin": 48
+}

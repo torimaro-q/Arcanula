@@ -1,0 +1,47 @@
+{
+  "$defaults": {
+    "cells": {"A1": 10, "A2": 20, "A3": 15, "C2": 5}
+  },
+  "SUM": {
+    "featured": true,
+    "image": "sum-convergence.webp",
+    "bounds": [42, 66, 408, 201],
+    "args": "A1:A3,C2",
+    "result": 50
+  },
+  "IF": {
+    "featured": true,
+    "image": "if-branches.webp",
+    "bounds": [42, 66, 408, 201],
+    "formula": "=IF(A1>0,SUM(B1:B3),AVERAGE(C1:C3))",
+    "spellName": "ISUAGE",
+    "timing": {"startMs": 380, "endMs": 970, "speed": 0.78},
+    "highlight": "A1",
+    "cells": {"B1": 10, "B2": 20, "B3": 15, "C1": 6, "C2": 15, "C3": 9},
+    "scenes": [
+      {
+        "cells": {"A1": 1},
+        "result": 45,
+        "effects": [
+          {"function": "IF", "sources": ["A1"]},
+          {"function": "SUM", "sources": ["B1:B3"], "optional": true}
+        ]
+      },
+      {
+        "cells": {"A1": -1},
+        "result": 10,
+        "effects": [
+          {"function": "IF", "sources": ["A1"]},
+          {"function": "AVERAGE", "sources": ["C1:C3"], "optional": true}
+        ]
+      }
+    ]
+  },
+  "AVERAGE": {"args": "A1:A3,C2", "result": 12.5},
+  "MIN":     {"args": "A1:A3,C2", "result": 5},
+  "MAX":     {"args": "A1:A3,C2", "result": 20},
+  "COUNT":   {"args": "A1:A3,C2", "result": 4},
+  "ABS":     {"args": "A1", "input": -12, "result": 12},
+  "ROUND":   {"args": "A1,1", "input": 12.76, "result": 12.8},
+  "SQRT":    {"args": "A1", "input": 81, "result": 9}
+}

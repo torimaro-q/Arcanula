@@ -1,0 +1,10 @@
+* text=auto
+
+# Preserve VBA exports and their binary form resources.
+*.bas -text linguist-language=VBA
+*.cls -text linguist-language=VBA
+*.frm -text linguist-language=VBA
+*.frx binary
+
+*.png binary
+*.webp binary

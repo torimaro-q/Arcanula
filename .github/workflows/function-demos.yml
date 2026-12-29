@@ -1,0 +1,49 @@
+name: Update function demos
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'ShaderLibrary/**'
+      - 'tools/demos/**'
+      - 'Tests/test_demos.py'
+      - 'Tests/Test-EffectMappings.ps1'
+      - 'README.md'
+      - '.github/workflows/function-demos.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  update:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    concurrency:
+      group: function-demos-main
+      cancel-in-progress: true
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Validate worksheet mappings
+        shell: pwsh
+        run: ./Tests/Test-EffectMappings.ps1
+      - name: Install the headless renderer
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends libegl1 libegl-mesa0 libgl1 libgl1-mesa-dri libcairo2 libwebp7 fonts-ubuntu
+      - name: Test and render function demos
+        run: |
+          python3 -B Tests/test_demos.py
+          python3 -B tools/demos/generate.py
+      - name: Commit changes to the gallery
+        run: |
+          git add -A -- README.md 'docs/*.webp'
+          if git diff --cached --quiet; then
+            echo "Function demos are up to date."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Update README function demos"
+          git push origin HEAD:main
