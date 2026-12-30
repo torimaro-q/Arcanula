@@ -390,7 +390,9 @@ ABS、ROUND、SQRT | 結果セルの周囲
 
 [render-settings.json](ShaderLibrary/render-settings.json) を Power Query とデモ生成で共有する。`RenderOptions` は `RenderSettings` テーブルから取得した値を検証し、`ShaderLibrary` が対応表と一緒に保持する。`RenderForm` は監視開始時の設定を `SheetRenderer` に渡す。描画件数、フレーム数、FPS、魔法名のフェード、参照点の余白は再生中に変わらない。設定の欠落や不正な値があればライブラリの読み込みを中止する。[設定値の範囲](ShaderLibrary/schemas/render-settings.schema.json)を参照。
 
-[README の関数デモ](README.md)も同じ対応表を参照する。[examples.json](tools/demos/examples.json) に掲載優先度、入力例、複合式の各シーン、表示する魔法名を記述する。英語版と日本語版でデモを共有し、冒頭に最大 2 件を表示して残りは折りたたむ。画像の代替テキストには関数名と [manifest.json](ShaderLibrary/manifest.json) のシェーダー単位の `description`（英語 / 日本語）を使う。この項目はデモ表示用で、データモデルの列は増やさない。CI は登録された関数ごとにマニフェストから描画用の GLSL ソースを解決し、模擬シートに重ねて WebP を生成する。Excel の計算とイベント処理はプレビューに含めない。[デモ生成ワークフロー](.github/workflows/function-demos.yml)を参照。
+[README の関数デモ](README.md)も同じ対応表を参照する。[examples.json](tools/demos/examples.json) に掲載優先度、入力例、複合式の各シーン、表示する魔法名を記述する。英語版と日本語版でデモを共有し、冒頭に最大 2 件を表示して残りは折りたたむ。画像の代替テキストには関数名と [manifest.json](ShaderLibrary/manifest.json) のシェーダー単位の `description`（英語 / 日本語）を使う。この項目はデモ表示用で、データモデルの列は増やさない。CI は登録された関数ごとにマニフェストから描画用の GLSL ソースを解決し、模擬シートに重ねて WebP を生成する。Excel の計算とイベント処理はプレビューに含めない。
+
+[デモ検証ワークフロー](.github/workflows/function-demos.yml)は関連ファイルを変更した `main` 向け PR と手動実行で動作する。リポジトリへの権限は読み取りに限定し、README と WebP に差分があればバイナリを含むパッチを成果物として保存し、検証を失敗とする。更新は[元の PR に含める](README.md#開発)。`main` の必須チェックにはすべての PR で動く[ソース検査](.github/workflows/checks.yml)の `check` を指定する。対象パスで実行を絞る `demos` は必須にしない。
 
 `StoreForm` と `DebugForm` は各画面の `DynamicControl` から同じ `ShaderManager` を利用する。`ArcanulaApplication.OpenStore` は `RenderForm` の購読と描画を停止してからストアをモーダル表示する。更新操作でシェーダーと対応表を読み込み、登録されたシェーダーの両ステージがそろえば描画を開始できる。監視中のデータモデル変更は自動反映しない。[ストアの操作](README.md#2-描画を開始する)を参照。
 

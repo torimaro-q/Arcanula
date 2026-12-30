@@ -142,7 +142,7 @@ With the shared vertex shader, a new effect needs one `.frag` file and entries i
 
 - Run `OpenDebugForm` to [preview individual shaders and inspect queries](ShaderLibrary/powerquery/README.md#manual-setup).
 - [Worksheet effects](src/Plugins/Effect/) and [spell names](src/Plugins/SpellName/) are separate plugins. Use [`PluginManager.SetEnabled`](Concept.md#共通契約とライフサイクル) to toggle `EffectPlugin` while monitoring continues. See the [source tree](Concept.md#ソースの配置) for shared components.
-- [The Python demo generator](tools/demos/) reads the same function mappings as Excel. [GitHub Actions](.github/workflows/function-demos.yml) updates the gallery and WebP files when relevant changes land on `main`.
+- [The Python demo generator](tools/demos/) reads the same function mappings as Excel. [Check function demos](.github/workflows/function-demos.yml) verifies the gallery and WebP files on relevant pull requests to `main`.
 
 Run these [checks](Tests/) without Excel to verify VBA names, event bindings, query references, shader files and function mappings.
 
@@ -152,6 +152,16 @@ Run these [checks](Tests/) without Excel to verify VBA names, event bindings, qu
 ```
 
 [GitHub Actions](.github/workflows/checks.yml) also runs these checks and both build configurations with `-WhatIf` on pull requests and pushes to `main`. It flags committed `.xlsm` workbooks and Office owner files (`~$…`).
+
+If the demos are out of date, the `demos` job fails and publishes `function-demos.patch` under **Artifacts** for 7 days. Download it from your PR's latest run and save it next to the repository folder. On your PR branch, review the file list before applying the patch. Only `README.md` and demo images under `docs/` should change.
+
+```sh
+git apply --stat ../function-demos.patch
+git apply --index --include=README.md --include='docs/*.webp' ../function-demos.patch
+git diff --cached --stat
+```
+
+Review the staged changes, then commit and push them to the same PR. To regenerate locally with the workflow's Linux dependencies, run `python3 -B tools/demos/generate.py`.
 
 [Power Query setup](ShaderLibrary/powerquery/README.md) · [Design (JA)](Concept.md) · [Class diagram (JA)](docs/ClassDiagram.md) · [Excel checks (JA)](Concept.md#windows-版-excel-での確認項目) · [Brand assets](docs/brand/)
 
@@ -236,7 +246,7 @@ VBA が数式の入力、計算結果の変化、`IF` の分岐の切り替わ�
 
 既存のエフェクトを別の関数に割り当てるには、[関数の追加手順](ShaderLibrary/powerquery/README.md#publishing-worksheet-effects)に沿って [effect-mappings.json](ShaderLibrary/effect-mappings.json) を編集し、**Update library** → **Start rendering** で反映します。ブックの再ビルドは不要です。
 
-README の関数デモもこの対応表から生成します。`main` に変更が入ると [GitHub Actions](.github/workflows/function-demos.yml) が WebP と一覧を更新します。
+README の関数デモもこの対応表から生成します。関連ファイルを変更した `main` 向けのプルリクエストでは、[Check function demos](.github/workflows/function-demos.yml) が WebP と一覧を検証します。
 
 | 変更したい内容 | 編集するファイル |
 | --- | --- |
@@ -267,6 +277,16 @@ README の関数デモもこの対応表から生成します。`main` に変更
 ```
 
 [GitHub Actions](.github/workflows/checks.yml) では、プルリクエストと `main` への push 時に上の検査と開発用・配布用の `-WhatIf` を実行します。`.xlsm` や Excel の一時ファイル（`~$…`）が Git に含まれている場合も検出します。
+
+デモに差分があると、`demos` ジョブは `function-demos.patch` を **Artifacts** に 7 日間保存してから失敗します。自分の PR の最新の実行結果からパッチをダウンロードし、リポジトリのフォルダーと同じ階層に保存します。PR のブランチで最初のコマンドを実行し、対象が `README.md` と `docs/` 配下のデモ画像だけであることを確認してから適用します。
+
+```sh
+git apply --stat ../function-demos.patch
+git apply --index --include=README.md --include='docs/*.webp' ../function-demos.patch
+git diff --cached --stat
+```
+
+ステージした変更を確認し、同じ PR のブランチにコミットして push します。ワークフローと同じ Linux の依存ライブラリがあれば、`python3 -B tools/demos/generate.py` でローカルでも再生成できます。
 
 [基本設計](Concept.md) · [クラス図](docs/ClassDiagram.md) · [Windows 版 Excel での確認項目](Concept.md#windows-版-excel-での確認項目) · [Power Query の手動設定](ShaderLibrary/powerquery/README.md) · [ロゴとヘッダー](docs/brand/)
 
