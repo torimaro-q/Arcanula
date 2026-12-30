@@ -6,5 +6,15 @@
   {"FunctionName": "MIN", "ShaderID": "effect.frost"},
   {"FunctionName": "ABS", "ShaderID": "effect.mirror"},
   {"FunctionName": "ROUND", "ShaderID": "effect.orbit"},
-  {"FunctionName": "SQRT", "ShaderID": "effect.radical"}
+  {"FunctionName": "SQRT", "ShaderID": "effect.radical"},
+  {"FunctionName": "COUNT", "ShaderID": "effect.tally"},
+  {"FunctionName": "COUNTA", "ShaderID": "effect.constellation"},
+  {"FunctionName": "COUNTIF", "ShaderID": "effect.reticle"},
+  {"FunctionName": "COUNTIFS", "ShaderID": "effect.lattice"},
+  {"FunctionName": "SUMIF", "ShaderID": "effect.funnel"},
+  {"FunctionName": "SUMIFS", "ShaderID": "effect.braid"},
+  {"FunctionName": "VLOOKUP", "ShaderID": "effect.scan"},
+  {"FunctionName": "XLOOKUP", "ShaderID": "effect.compass"},
+  {"FunctionName": "IFERROR", "ShaderID": "effect.shield"},
+  {"FunctionName": "LEN", "ShaderID": "effect.ruler"}
 ]

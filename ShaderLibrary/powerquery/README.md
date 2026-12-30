@@ -25,13 +25,13 @@ These `.pq` files are individual Power Query M expressions. Create queries in Ex
 
 ## Shared resources and playback settings
 
-[ShaderDefinitions.pq](ShaderDefinitions.pq) resolves each `resourceProfile` from [resource-profiles.json](../resource-profiles.json). The eight worksheet effects each specify a `fragment` and use the vertex shader from their profile. To supply your own vertex shader, specify both vertex and fragment in `stages`. To define resources individually, use `resources` with `stages` and omit `resourceProfile`.
+[ShaderDefinitions.pq](ShaderDefinitions.pq) resolves each `resourceProfile` from [resource-profiles.json](../resource-profiles.json). The bundled worksheet effects each specify a `fragment` and use the vertex shader from their profile. To supply your own vertex shader, specify both vertex and fragment in `stages`. To define resources individually, use `resources` with `stages` and omit `resourceProfile`.
 
 Set `renderSettings` in [manifest.json](../manifest.json) to `"render-settings.json"`. [RenderSettings.pq](RenderSettings.pq) loads the [six required settings](../render-settings.json) as `Name` and numeric `Value` columns. After editing the library, choose **Update library**, then **Start rendering** to apply the validated settings. A missing or empty settings table prevents loading the library.
 
 ## Publishing worksheet effects
 
-[effect-mappings.json](../effect-mappings.json) is the published list of functions. Each object pairs an English Excel function name with one raster shader. The leading function must be mapped. The resident renderer also plays mapped calls in the selected IF branch, up to three effects per event by default. To add a function, append an object such as `{"FunctionName":"COUNT","ShaderID":"effect.converge"}` to the array. Names must be unique after trimming and ignoring case. A program needs a vertex stage, a fragment stage and an active `uSheetMode` uniform.
+[effect-mappings.json](../effect-mappings.json) is the published list of functions. Each object pairs an English Excel function name with one raster shader. The leading function must be mapped. The resident renderer also plays mapped calls in the selected IF branch, up to three effects per event by default. To add a function, append an object such as `{"FunctionName":"PRODUCT","ShaderID":"effect.converge"}` to the array. Names must be unique after trimming and ignoring case. A program needs a vertex stage, a fragment stage and an active `uSheetMode` uniform.
 
 With **Spell names** set to **Composite**, `=IF(A1>0,SUM(B1:B3),AVERAGE(C1:C3))` shows lightning with either blue beams or green waves. Both branches display **ISUAGE**.
 

@@ -9,7 +9,7 @@ description: Arcanula の Excel 関数にシート上の演出を割り当てる
 
 ## 変更範囲を決める
 
-- 既存の演出を使うときは `ShaderLibrary/effect-mappings.json` に `{"FunctionName":"COUNT","ShaderID":"effect.converge"}` のような行を追加する。`Range.Formula` の英語名を使い、前後の空白と大小文字を無視して一意にする。既に登録済みなら対象行を更新する。
+- 既存の演出を使うときは `ShaderLibrary/effect-mappings.json` に `{"FunctionName":"PRODUCT","ShaderID":"effect.converge"}` のような行を追加する。`Range.Formula` の英語名を使い、前後の空白と大小文字を無視して一意にする。既に登録済みなら対象行を更新する。
 - 新しい演出を作るときは `ShaderLibrary/shaders/effects/` に .frag を置き、`manifest.json` の `shaders` に一意の ID で追加してから関数に割り当てる。既存 ID を共有する関数の一部だけを変えたいときは、専用の ID とファイルを分ける。GLSL と JSON は UTF-8 で保存し、ソースパスはライブラリからの相対パスを使う。
 - 試作は原則として GLSL と JSON の変更だけで完結させる。開発者が明示的に依頼した場合を除き、ブック、VBA、Power Query、生成済みギャラリーは変更しない。
 
@@ -19,17 +19,17 @@ description: Arcanula の Excel 関数にシート上の演出を割り当てる
 
 ```json
 {
-  "id": "effect.tally",
-  "name": "Tally lights",
-  "description": "Amber lights arrive one by one / 参照セルから順に届く琥珀色の光",
+  "id": "effect.spiral",
+  "name": "Spiral sparks",
+  "description": "Golden sparks spiral into the result / らせんを描きながら結果セルに集まる金色の火花",
   "category": "effect",
   "type": "program",
   "resourceProfile": "worksheetWithSources",
-  "fragment": "shaders/effects/tally.frag"
+  "fragment": "shaders/effects/spiral.frag"
 }
 ```
 
-- この例では `effect-mappings.json` に `{"FunctionName":"COUNT","ShaderID":"effect.tally"}` を追加する。`description` は README のデモ用。
+- この例では `effect-mappings.json` に `{"FunctionName":"PRODUCT","ShaderID":"effect.spiral"}` を追加する。`description` は README のデモ用。
 - `ShaderLibrary/shaders/effects/` の `ripple.frag` や `converge.frag` を手本にする。GLSL 1.20 を基本にし、`ShaderLibrary/resource-profiles.json` の Uniform 名をそろえる。結果セルだけなら `worksheet`、参照元から描くなら `worksheetWithSources` を選ぶ。
 - `uOrigin` と `uSources` は左下原点のピクセル座標。`uProgress` は 0～1。参照点を使う場合は `uniform int uSourceCount;` と `uniform vec2 uSources[32];` を組にし、参照点が 0 件でも結果セルだけで演出が成立するようにする。参照点数は表示可能なセル数で、関数の計算結果とは独立している。
 - `uSheetMode` を実際の出力で使い、リンク時の最適化で消えないようにする。0 はフォーム内、1 は乗算済みアルファの発光、2 は `uSheet` から読み出した背景を含む不透明な出力。シート描画時の Uniform の設定は [SheetOverlay](../../src/Graphics/SheetOverlay.cls) を参照。

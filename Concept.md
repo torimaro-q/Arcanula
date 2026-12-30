@@ -114,7 +114,7 @@ Raster Shader のプレビューでは、`DebugForm` が選択した `ShaderID` 
 
 `RenderForm` は起動時に `ArcanulaApplication.Shaders.CurrentLibrary` を取得する。検証済みならデータモデルへの再問い合わせは発生しない。`FunctionWatcher` には対応表のキーを監視対象として渡す。`ArcanulaApplication.StartPlugins` は同じライブラリを `EffectPlugin` に渡し、ID `effect` で登録・有効化する。監視を停止するまで、このプラグインは起動時のライブラリを使う。[Windows 版 Excel での確認項目](#windows-版-excel-での確認項目)を参照。
 
-同梱の[関数とシェーダーの対応表](ShaderLibrary/effect-mappings.json)には 8 関数を登録している。[README のデモ](README.md)で個々の演出を確認できる。
+同梱の[関数とシェーダーの対応表](ShaderLibrary/effect-mappings.json)には 18 関数を登録している。[デモ用の入力例](tools/demos/examples.json)では D5 を結果セルとして使う。
 
 | 関数 | シェーダー | 描画 |
 | --- | --- | --- |
@@ -126,6 +126,16 @@ Raster Shader のプレビューでは、`DebugForm` が選択した `ShaderID` 
 | `ABS` | `effect.mirror` | 左右の光の棒を中央に寄せて紫色の閃光を放つ |
 | `ROUND` | `effect.orbit` | 2 つの光が円形の目盛りを巡る |
 | `SQRT` | `effect.radical` | 結果セルから 3 枚の正方形を回転させて広げる |
+| `COUNT` | `effect.tally` | 参照セルから琥珀色の火花が順に飛び、到着するたびに輪が脈打つ |
+| `COUNTA` | `effect.constellation` | 参照セルに桃色の星を灯し、点線で結果セルと結ぶ |
+| `COUNTIF` | `effect.reticle` | 参照セルの照準が縮み、結果セルに青緑の照準を合わせる |
+| `COUNTIFS` | `effect.lattice` | 結果セルを中心に紫の格子が広がり、交点が輝く |
+| `SUMIF` | `effect.funnel` | 参照セルから火の粉が流れ込み、結果セルで炎の輪が閉じる |
+| `SUMIFS` | `effect.braid` | 青と緑の光が左右から絡み合い、結果セルで一つになる |
+| `VLOOKUP` | `effect.scan` | 参照セルを上から下に青い光でなぞり、結果セルを枠で囲む |
+| `XLOOKUP` | `effect.compass` | 結果セルで羅針盤が回転し、四方の針が向きをそろえる |
+| `IFERROR` | `effect.shield` | 結果セルに緑の盾が現れ、中央に十字が浮かぶ |
+| `LEN` | `effect.ruler` | 結果セルから左右へ光の矢印と目盛りが伸びる |
 
 `SheetOverlay` はリンク後に `uSourceCount` が有効な場合だけ、`ExcelWindowHost.FitReferencePoints` で参照セルの位置と描画範囲を求める。描画範囲が決まってから結果セルと参照セルの位置を同じ座標系に変換し、参照数と座標列 `uSources` を再生ごとに1回渡す。関数と演出の対応は `EffectMappings` で切り替える。
 
@@ -376,7 +386,10 @@ IF | 条件入力・選択された分岐・結果セル
 AVERAGE | 参照元・集約経路・結果セル
 MAX | 結果セルの周囲
 MIN | 表示中の直接参照セル・結果セル
-ABS、ROUND、SQRT | 結果セルの周囲
+COUNT、COUNTA、COUNTIF、SUMIF、VLOOKUP | 表示中の直接参照セル・結果セル
+ABS、ROUND、SQRT、COUNTIFS、SUMIFS、XLOOKUP、IFERROR、LEN | 結果セルの周囲
+
+参照点はセルの位置を表す。数値の個数や条件に合うセル、検索で一致した行をシェーダーに渡す処理はない。`IFERROR` の盾は関数の発動時に表示し、エラーの有無では切り替えない。選択された分岐だけをたどる処理は `IF` に限る。
 
 この定義は Application Layer の責務とし、GPU Runtime は関数の意味を知らない構成とする。
 
@@ -386,7 +399,7 @@ ABS、ROUND、SQRT | 結果セルの周囲
 
 関数とシェーダーの対応は [effect-mappings.json](ShaderLibrary/effect-mappings.json) で配布する。各行が `FunctionName` と `ShaderID` を持つ。[EffectMappings](ShaderLibrary/powerquery/EffectMappings.pq) は `LibURL` から JSON を取得し、[Table.FromRecords](https://learn.microsoft.com/en-us/powerquery-m/table-fromrecords) でデータモデル向けの2列に変換する。ブックに埋め込む M 式には対応する関数名を持たせない。[関数の追加手順](ShaderLibrary/powerquery/README.md#publishing-worksheet-effects)を参照。
 
-[resource-profiles.json](ShaderLibrary/resource-profiles.json) は共通の vertex とリソースを定義する。結果セルを中心に描く `worksheet` と、参照点を使う `worksheetWithSources` がある。同梱の 8 件のエフェクトは `resourceProfile` と `fragment` を指定する。`ShaderDefinitions` はプロファイルの vertex と指定した fragment を組み合わせ、`SourceStages` と `ResourcesJson` に展開する。独自の vertex を使う場合は `stages` に両ステージを記述する。
+[resource-profiles.json](ShaderLibrary/resource-profiles.json) は共通の vertex とリソースを定義する。結果セルを中心に描く `worksheet` と、参照点を使う `worksheetWithSources` がある。同梱のエフェクトは `resourceProfile` と `fragment` を指定する。`ShaderDefinitions` はプロファイルの vertex と指定した fragment を組み合わせ、`SourceStages` と `ResourcesJson` に展開する。独自の vertex を使う場合は `stages` に両ステージを記述する。
 
 [render-settings.json](ShaderLibrary/render-settings.json) を Power Query とデモ生成で共有する。`RenderOptions` は `RenderSettings` テーブルから取得した値を検証し、`ShaderLibrary` が対応表と一緒に保持する。`RenderForm` は監視開始時の設定を `SheetRenderer` に渡す。描画件数、フレーム数、FPS、魔法名のフェード、参照点の余白は再生中に変わらない。設定の欠落や不正な値があればライブラリの読み込みを中止する。[設定値の範囲](ShaderLibrary/schemas/render-settings.schema.json)を参照。
 
@@ -754,7 +767,7 @@ Excel の関数と参照関係を GPU 描画用データに変換できるよう
 実行環境 | Windows 版 Excel、VBA、OpenGL 4.3 互換プロファイル
 コンテンツ | ローカルまたは HTTPS のライブラリを Power Query で Excel データモデルに格納
 シェーダー | Compute・Vertex・Fragment のソースを取得。プレビューとシート描画は Vertex と Fragment を使う
-対応関数 | [同梱の 8 関数](#登録した関数の常駐描画)。JSON の対応表で変更可能
+対応関数 | [同梱の 18 関数](#登録した関数の常駐描画)。JSON の対応表で変更可能
 常駐描画 | 入力と再計算に応じた関数エフェクト（既定で最大 3 件を同時再生）と結果セルごとの魔法名
 表示先 | UserForm 内のプレビューとシート上のオーバーレイ
 

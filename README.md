@@ -22,7 +22,7 @@ Inscribe `=SUM(A1:A3)` in a cell. Press **Enter** to seal the spell. Three rays 
 | ![SUM — Blue light flows from the referenced cells to the result / 参照セルから集まる青い光](docs/sum-convergence.webp) | ![IF — Yellow lightning strikes from the cell that controls the branch / 条件セルから走る黄色い電撃](docs/if-branches.webp) |
 
 <details>
-<summary>More demos (6) / ほかの関数デモを見る（6件）</summary>
+<summary>More demos (16) / ほかの関数デモを見る（16件）</summary>
 
 | **AVERAGE** · [`effect.mean`](ShaderLibrary/shaders/effects/mean.frag) | **MAX** · [`effect.ripple`](ShaderLibrary/shaders/effects/ripple.frag) |
 | --- | --- |
@@ -35,6 +35,26 @@ Inscribe `=SUM(A1:A3)` in a cell. Press **Enter** to seal the spell. Three rays 
 | **ROUND** · [`effect.orbit`](ShaderLibrary/shaders/effects/orbit.frag) | **SQRT** · [`effect.radical`](ShaderLibrary/shaders/effects/radical.frag) |
 | --- | --- |
 | ![ROUND — Amber light sweeps around a dial / 目盛りを巡る琥珀色の光](docs/demos/round.webp) | ![SQRT — Jade squares spin and unfold / 回転しながら開く翡翠色の正方形](docs/demos/sqrt.webp) |
+
+| **COUNT** · [`effect.tally`](ShaderLibrary/shaders/effects/tally.frag) | **COUNTA** · [`effect.constellation`](ShaderLibrary/shaders/effects/constellation.frag) |
+| --- | --- |
+| ![COUNT — Amber sparks fly to the result one by one / 結果セルへ順に飛び込む琥珀色の火花](docs/demos/count.webp) | ![COUNTA — Pink stars light up the references and form a constellation / 参照セルに灯る桃色の星を結んだ星座](docs/demos/counta.webp) |
+
+| **COUNTIF** · [`effect.reticle`](ShaderLibrary/shaders/effects/reticle.frag) | **COUNTIFS** · [`effect.lattice`](ShaderLibrary/shaders/effects/lattice.frag) |
+| --- | --- |
+| ![COUNTIF — Turquoise rings close around the references and focus on the result / 参照セルと結果セルに焦点を合わせる青緑の照準](docs/demos/countif.webp) | ![COUNTIFS — Violet lines cross to form a diamond lattice / 紫の光が交差して生まれるひし形の格子](docs/demos/countifs.webp) |
+
+| **SUMIF** · [`effect.funnel`](ShaderLibrary/shaders/effects/funnel.frag) | **SUMIFS** · [`effect.braid`](ShaderLibrary/shaders/effects/braid.frag) |
+| --- | --- |
+| ![SUMIF — Embers stream from the references through a ring of fire / 参照セルから炎の輪をくぐって集まる火の粉](docs/demos/sumif.webp) | ![SUMIFS — Two luminous strands intertwine at the result / 結果セルで絡み合う二筋の光](docs/demos/sumifs.webp) |
+
+| **VLOOKUP** · [`effect.scan`](ShaderLibrary/shaders/effects/scan.frag) | **XLOOKUP** · [`effect.compass`](ShaderLibrary/shaders/effects/compass.frag) |
+| --- | --- |
+| ![VLOOKUP — Blue brackets scan down the referenced cells / 参照セルを上から下になぞる青い光の枠](docs/demos/vlookup.webp) | ![XLOOKUP — Four points of a compass align around the result / 結果セルを囲んで向きをそろえる羅針盤の針](docs/demos/xlookup.webp) |
+
+| **IFERROR** · [`effect.shield`](ShaderLibrary/shaders/effects/shield.frag) | **LEN** · [`effect.ruler`](ShaderLibrary/shaders/effects/ruler.frag) |
+| --- | --- |
+| ![IFERROR — A green shield unfolds over the result / 結果セルを守る緑の盾](docs/demos/iferror.webp) | ![LEN — A luminous ruler extends in both directions / 左右に伸びる光のものさし](docs/demos/len.webp) |
 
 </details>
 
@@ -133,8 +153,8 @@ To give another function an existing effect, [edit the mapping](ShaderLibrary/po
 ### Try your own effects
 
 1. Clone this repository. In `OpenArcanula`, choose **Browse...** and select the clone or its `ShaderLibrary` folder. If the first-run prompt points elsewhere, choose **Cancel** first.
-2. Ask Codex in that clone to use the [Arcanula effects skill](skills/arcanula-effects/SKILL.md). For example, “Give COUNT an amber spark that travels from each referenced cell to the result, one cell at a time.”
-3. Choose **Update library** → **Start rendering**. Put numbers in A1:A3 and enter `=COUNT(A1:A3)` in D5. Repeat the update after editing the files.
+2. Ask Codex in that clone to use the [Arcanula effects skill](skills/arcanula-effects/SKILL.md). For example, “Give PRODUCT a trail of golden sparks that spirals into the result cell.”
+3. Choose **Update library** → **Start rendering**. Put numbers in A1:A3 and enter `=PRODUCT(A1:A3)` in D5. Repeat the update after editing the files.
 
 With the shared vertex shader, a new effect needs one `.frag` file and entries in `manifest.json` and `effect-mappings.json`. To switch back, select **GitHub** (or **Published URL**) under **Library source** and update again. Save the workbook to keep the selected source.
 
@@ -258,8 +278,8 @@ README の関数デモもこの対応表から生成します。関連ファイ�
 ### 自分のエフェクトを試す
 
 1. このリポジトリをクローンします。`OpenArcanula` でストアを開き、**Browse...** からクローンのルートか `ShaderLibrary` を選びます。初回の確認が別の取得先を示していたら、先に**キャンセル**を選びます。
-2. クローンで Codex を開き、[関数エフェクト用 Skill](skills/arcanula-effects/SKILL.md) を使って、例えば「COUNT に、参照セルから琥珀色の光が 1 つずつ結果セルへ飛ぶ演出を追加して」と依頼します。
-3. **Update library** → **Start rendering** を押し、A1:A3 に数値を入れて、D5 に `=COUNT(A1:A3)` と入力します。ファイルを編集したら、もう一度ストアで更新します。
+2. クローンで Codex を開き、[関数エフェクト用 Skill](skills/arcanula-effects/SKILL.md) を使って、例えば「PRODUCT に、金色の火花がらせんを描きながら結果セルに集まる演出を追加して」と依頼します。
+3. **Update library** → **Start rendering** を押し、A1:A3 に数値を入れて、D5 に `=PRODUCT(A1:A3)` と入力します。ファイルを編集したら、もう一度ストアで更新します。
 
 共通の頂点シェーダーを使えば、新しい演出に必要なのは `.frag` 1 本と `manifest.json`、`effect-mappings.json` の編集だけです。配布版に戻すには **Library source** で **GitHub**（独自の配布先なら **Published URL**）を選んで更新します。ブックを保存すると取得先も残ります。
 

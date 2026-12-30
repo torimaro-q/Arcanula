@@ -98,6 +98,96 @@
       "type": "program",
       "resourceProfile": "worksheet",
       "fragment": "shaders/effects/radical.frag"
+    },
+    {
+      "id": "effect.tally",
+      "name": "Amber tally",
+      "description": "Amber sparks fly to the result one by one / 結果セルへ順に飛び込む琥珀色の火花",
+      "category": "effect",
+      "type": "program",
+      "resourceProfile": "worksheetWithSources",
+      "fragment": "shaders/effects/tally.frag"
+    },
+    {
+      "id": "effect.constellation",
+      "name": "Rose constellation",
+      "description": "Pink stars light up the references and form a constellation / 参照セルに灯る桃色の星を結んだ星座",
+      "category": "effect",
+      "type": "program",
+      "resourceProfile": "worksheetWithSources",
+      "fragment": "shaders/effects/constellation.frag"
+    },
+    {
+      "id": "effect.reticle",
+      "name": "Focus rings",
+      "description": "Turquoise rings close around the references and focus on the result / 参照セルと結果セルに焦点を合わせる青緑の照準",
+      "category": "effect",
+      "type": "program",
+      "resourceProfile": "worksheetWithSources",
+      "fragment": "shaders/effects/reticle.frag"
+    },
+    {
+      "id": "effect.lattice",
+      "name": "Crystal lattice",
+      "description": "Violet lines cross to form a diamond lattice / 紫の光が交差して生まれるひし形の格子",
+      "category": "effect",
+      "type": "program",
+      "resourceProfile": "worksheet",
+      "fragment": "shaders/effects/lattice.frag"
+    },
+    {
+      "id": "effect.funnel",
+      "name": "Funnel of fire",
+      "description": "Embers stream from the references through a ring of fire / 参照セルから炎の輪をくぐって集まる火の粉",
+      "category": "effect",
+      "type": "program",
+      "resourceProfile": "worksheetWithSources",
+      "fragment": "shaders/effects/funnel.frag"
+    },
+    {
+      "id": "effect.braid",
+      "name": "Braided currents",
+      "description": "Two luminous strands intertwine at the result / 結果セルで絡み合う二筋の光",
+      "category": "effect",
+      "type": "program",
+      "resourceProfile": "worksheet",
+      "fragment": "shaders/effects/braid.frag"
+    },
+    {
+      "id": "effect.scan",
+      "name": "Vertical scan",
+      "description": "Blue brackets scan down the referenced cells / 参照セルを上から下になぞる青い光の枠",
+      "category": "effect",
+      "type": "program",
+      "resourceProfile": "worksheetWithSources",
+      "fragment": "shaders/effects/scan.frag"
+    },
+    {
+      "id": "effect.compass",
+      "name": "Compass rose",
+      "description": "Four points of a compass align around the result / 結果セルを囲んで向きをそろえる羅針盤の針",
+      "category": "effect",
+      "type": "program",
+      "resourceProfile": "worksheet",
+      "fragment": "shaders/effects/compass.frag"
+    },
+    {
+      "id": "effect.shield",
+      "name": "Guardian shield",
+      "description": "A green shield unfolds over the result / 結果セルを守る緑の盾",
+      "category": "effect",
+      "type": "program",
+      "resourceProfile": "worksheet",
+      "fragment": "shaders/effects/shield.frag"
+    },
+    {
+      "id": "effect.ruler",
+      "name": "Measuring light",
+      "description": "A luminous ruler extends in both directions / 左右に伸びる光のものさし",
+      "category": "effect",
+      "type": "program",
+      "resourceProfile": "worksheet",
+      "fragment": "shaders/effects/ruler.frag"
     }
   ]
 }
