@@ -6,6 +6,7 @@
 </h1>
 
 <p align="center">
+  <a href="https://torimaro-q.github.io/Arcanula/"><strong>Arcanula Playground</strong></a> ·
   <a href="#english">English</a> · <a href="#日本語">日本語</a>
 </p>
 
@@ -68,7 +69,7 @@ These previews use the bundled shaders on a simulated worksheet, with text drawn
 
 Arcanula uses VBA and OpenGL to show how Excel formulas connect cells. As you edit or recalculate a formula, effects trace references and highlight the active `IF` branch on the worksheet. Power Query loads GLSL shaders, function mappings and playback settings into the workbook's Data Model.
 
-Preview effects in [Arcanula Playground](docs/Playground.md), edit the GLSL and download a `.frag` file. The page uses WebGL 2 and loads the current shader library from GitHub.
+Preview effects in [Arcanula Playground](https://torimaro-q.github.io/Arcanula/), edit the GLSL and download a `.frag` file. The page uses WebGL 2 and loads the current shader library from GitHub. Links created with **Share** include your edits.
 
 ### Safety and disclaimer
 
@@ -193,7 +194,7 @@ Review the staged changes, then commit and push them to the same PR. To regenera
 
 Arcanula は VBA と OpenGL を使って、Excel の数式でつながるセルの関係をシート上に描きます。数式の入力や再計算に応じて、参照元や `IF` で選ばれた分岐を光や波で示します。Power Query が GLSL シェーダー、関数の対応表、描画設定をブックのデータモデルに読み込みます。
 
-[Arcanula Playground](docs/Playground.md) では、GitHub 上の最新の魔法を WebGL 2 対応ブラウザーで試せます。GLSL を編集し、描画を確認して `.frag` を保存できます。
+[Arcanula Playground](https://torimaro-q.github.io/Arcanula/) では、GitHub 上の最新の魔法を WebGL 2 対応ブラウザーで試せます。GLSL を編集し、描画を確認して `.frag` を保存できます。**Share** で作成したリンクには編集内容も含まれます。
 
 ### 実行前の注意と免責事項
 
