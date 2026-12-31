@@ -1,12 +1,14 @@
 <h1 align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="docs/brand/arcanula-header.png">
-    <img src="docs/brand/arcanula-header-light.png" alt="Arcanula — Where Formulas Become Spells" width="100%">
-  </picture>
+  <a href="https://torimaro-q.github.io/Arcanula/" target="_blank" title="Arcanula Playground">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="docs/brand/arcanula-header.png">
+      <img src="docs/brand/arcanula-header-light.png" alt="Arcanula — Where Formulas Become Spells" width="100%">
+    </picture>
+  </a>
 </h1>
 
 <p align="center">
-  <a href="https://torimaro-q.github.io/Arcanula/"><strong>Arcanula Playground</strong></a> ·
+  <a href="https://torimaro-q.github.io/Arcanula/" target="_blank"><strong>Arcanula Playground</strong></a> ·
   <a href="#english">English</a> · <a href="#日本語">日本語</a>
 </p>
 
