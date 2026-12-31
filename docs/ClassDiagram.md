@@ -263,7 +263,7 @@ classDiagram
     SheetRenderer ..> OpenGLFrame : RenderBatch
 ```
 
-`EffectPlugin` は有効な間だけ `SpellTriggered` を購読し、`SheetRenderer` が選んだ呼び出し（既定では先頭 3 件）のシェーダーを指定する。`=IF(A1>0,SUM(B1:B3),AVERAGE(C1:C3))` なら IF と選択側の関数が同じ結果セルで 2 件を使う。
+`EffectPlugin` は有効な間だけ `SpellTriggered` を購読し、`SheetRenderer` が選んだ呼び出し（既定では先頭 5 件）のシェーダーを指定する。`=IF(A1>0,SUM(B1:B3),AVERAGE(C1:C3))` なら IF と選択側の関数が同じ結果セルで 2 件を使う。
 
 `SpellNamePlugin` は描画対象の結果セルごとに一度、`FormulaAnalyzer.FunctionNames` で数式全体の関数を抽出する。上の例では選択側にかかわらず `SpellNameGenerator` が **ISUAGE** を返す。名前の表示はエフェクトの件数に含めない。
 

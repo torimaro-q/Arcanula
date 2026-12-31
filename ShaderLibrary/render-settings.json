@@ -1,5 +1,5 @@
 {
-  "maxEffects": 3,
+  "maxEffects": 5,
   "frameCount": 50,
   "fps": 60,
   "spellFadeInEnd": 0.13,

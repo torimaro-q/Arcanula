@@ -31,7 +31,7 @@ Set `renderSettings` in [manifest.json](../manifest.json) to `"render-settings.j
 
 ## Publishing worksheet effects
 
-[effect-mappings.json](../effect-mappings.json) is the published list of functions. Each object pairs an English Excel function name with one raster shader. The leading function must be mapped. The resident renderer also plays mapped calls in the selected IF branch, up to three effects per event by default. To add a function, append an object such as `{"FunctionName":"PRODUCT","ShaderID":"effect.converge"}` to the array. Names must be unique after trimming and ignoring case. A program needs a vertex stage, a fragment stage and an active `uSheetMode` uniform.
+[effect-mappings.json](../effect-mappings.json) is the published list of functions. Each object pairs an English Excel function name with one raster shader. The leading function must be mapped. The resident renderer also plays mapped calls in the selected IF branch, up to five effects per event by default. To add a function, append an object such as `{"FunctionName":"MEDIAN","ShaderID":"effect.converge"}` to the array. Names must be unique after trimming and ignoring case. A program needs a vertex stage, a fragment stage and an active `uSheetMode` uniform.
 
 With **Spell names** set to **Composite**, `=IF(A1>0,SUM(B1:B3),AVERAGE(C1:C3))` shows lightning with either blue beams or green waves. Both branches display **ISUAGE**.
 

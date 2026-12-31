@@ -188,6 +188,132 @@
       "type": "program",
       "resourceProfile": "worksheet",
       "fragment": "shaders/effects/ruler.frag"
+    },
+    {
+      "id": "effect.crossfire",
+      "name": "Crossfire",
+      "description": "Spinning multiplication signs fly from the inputs and merge at the result / 参照セルから回転する掛け算の記号が飛び、結果セルで重なる",
+      "category": "effect",
+      "type": "program",
+      "resourceProfile": "worksheetWithSources",
+      "fragment": "shaders/effects/crossfire.frag"
+    },
+    {
+      "id": "effect.nova",
+      "name": "Stellar burst",
+      "description": "A glowing core erupts into a crown of golden rays / 光を蓄えた核から金色の光線が放射状に伸びる",
+      "category": "effect",
+      "type": "program",
+      "resourceProfile": "worksheet",
+      "fragment": "shaders/effects/nova.frag"
+    },
+    {
+      "id": "effect.remainder",
+      "name": "Last bead",
+      "description": "One bead leaves a spinning ring and comes to rest at the center / 回転する数珠から光の粒が一つ外れ、中央に残る",
+      "category": "effect",
+      "type": "program",
+      "resourceProfile": "worksheet",
+      "fragment": "shaders/effects/remainder.frag"
+    },
+    {
+      "id": "effect.ascent",
+      "name": "Rising plumes",
+      "description": "Three emerald chevrons rise in formation / 翡翠色の山形の光が三段に連なって上昇する",
+      "category": "effect",
+      "type": "program",
+      "resourceProfile": "worksheet",
+      "fragment": "shaders/effects/ascent.frag"
+    },
+    {
+      "id": "effect.descent",
+      "name": "Crystal drop",
+      "description": "A falling indigo crystal lands in a pair of ripples / 藍色の結晶が落ち、着地とともに二重の波紋が広がる",
+      "category": "effect",
+      "type": "program",
+      "resourceProfile": "worksheet",
+      "fragment": "shaders/effects/descent.frag"
+    },
+    {
+      "id": "effect.coordinates",
+      "name": "Crossing axes",
+      "description": "Blue row and column guides intersect at the result / 参照セルの四隅が光り、行と列を示す青い線が結果セルで交差する",
+      "category": "effect",
+      "type": "program",
+      "resourceProfile": "worksheetWithSources",
+      "fragment": "shaders/effects/coordinates.frag"
+    },
+    {
+      "id": "effect.echo",
+      "name": "Echo search",
+      "description": "Violet pulses sweep the references as a magnifying glass takes shape / 参照セルに紫の波紋が順番に広がり、結果セルに虫眼鏡が浮かぶ",
+      "category": "effect",
+      "type": "program",
+      "resourceProfile": "worksheetWithSources",
+      "fragment": "shaders/effects/echo.frag"
+    },
+    {
+      "id": "effect.intersection",
+      "name": "Twin circles",
+      "description": "The overlap of two green rings lights up / 緑の輪が左右から近づき、重なる部分が輝く",
+      "category": "effect",
+      "type": "program",
+      "resourceProfile": "worksheet",
+      "fragment": "shaders/effects/intersection.frag"
+    },
+    {
+      "id": "effect.fork",
+      "name": "Branching light",
+      "description": "Amber pulses meet at a fork of light / 参照セルから届く琥珀色の光が Y 字の分岐点で合流する",
+      "category": "effect",
+      "type": "program",
+      "resourceProfile": "worksheetWithSources",
+      "fragment": "shaders/effects/fork.frag"
+    },
+    {
+      "id": "effect.eclipse",
+      "name": "Solar eclipse",
+      "description": "A passing shadow flips a golden crescent from one side to the other / 影が円盤を横切り、金色の三日月が左右反転する",
+      "category": "effect",
+      "type": "program",
+      "resourceProfile": "worksheet",
+      "fragment": "shaders/effects/eclipse.frag"
+    },
+    {
+      "id": "effect.westwind",
+      "name": "West wind",
+      "description": "A turquoise feather sweeps to the left / 青緑色の光の羽が左へ飛ぶ",
+      "category": "effect",
+      "type": "program",
+      "resourceProfile": "worksheet",
+      "fragment": "shaders/effects/westwind.frag"
+    },
+    {
+      "id": "effect.eastwind",
+      "name": "East wind",
+      "description": "A fiery arrow streaks right with a trail of sparks / 火花を引く朱色の矢が右へ飛ぶ",
+      "category": "effect",
+      "type": "program",
+      "resourceProfile": "worksheet",
+      "fragment": "shaders/effects/eastwind.frag"
+    },
+    {
+      "id": "effect.slice",
+      "name": "Ribbon cut",
+      "description": "Two pink blades isolate the center of a diamond ribbon / 桃色の刃が左右から寄り、ひし形を連ねた帯の中央を切り出す",
+      "category": "effect",
+      "type": "program",
+      "resourceProfile": "worksheet",
+      "fragment": "shaders/effects/slice.frag"
+    },
+    {
+      "id": "effect.chain",
+      "name": "Golden links",
+      "description": "Golden chains extend from the references and link at the result / 参照セルから金の鎖が伸び、結果セルで二つの輪がつながる",
+      "category": "effect",
+      "type": "program",
+      "resourceProfile": "worksheetWithSources",
+      "fragment": "shaders/effects/chain.frag"
     }
   ]
 }

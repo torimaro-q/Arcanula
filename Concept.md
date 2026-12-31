@@ -120,7 +120,7 @@ Raster Shader のプレビューでは、`DebugForm` が選択した `ShaderID` 
 
 `RenderForm` は起動時に `ArcanulaApplication.Shaders.CurrentLibrary` を取得する。検証済みならデータモデルへの再問い合わせは発生しない。`FunctionWatcher` には対応表のキーを監視対象として渡す。`ArcanulaApplication.StartPlugins` は同じライブラリを `EffectPlugin` に渡し、ID `effect` で登録・有効化する。監視を停止するまで、このプラグインは起動時のライブラリを使う。[Windows 版 Excel での確認項目](#windows-版-excel-での確認項目)を参照。
 
-同梱の[関数とシェーダーの対応表](ShaderLibrary/effect-mappings.json)には 18 関数を登録している。[デモ用の入力例](tools/demos/examples.json)では D5 を結果セルとして使う。
+同梱の[関数とシェーダーの対応表](ShaderLibrary/effect-mappings.json)には 32 関数を登録している。[デモ用の入力例](tools/demos/examples.json)では D5 を結果セルとして使う。
 
 | 関数 | シェーダー | 描画 |
 | --- | --- | --- |
@@ -145,11 +145,32 @@ Raster Shader のプレビューでは、`DebugForm` が選択した `ShaderID` 
 
 `SheetOverlay` はリンク後に `uSourceCount` が有効な場合だけ、`ExcelWindowHost.FitReferencePoints` で参照セルの位置と描画範囲を求める。描画範囲が決まってから結果セルと参照セルの位置を同じ座標系に変換し、参照数と座標列 `uSources` を再生ごとに1回渡す。関数と演出の対応は `EffectMappings` で切り替える。
 
+##### 呪文パック第 2 弾（Spell Pack Vol. 2）
+
+計算・検索・論理・文字列の 14 関数を追加した。下の数式例は A1、A2、A3 に順に 10、20、15 を入力し、D5 で試せる。検索の演出は参照位置と結果セルの座標を使い、どの値が一致したかは判定しない。
+
+| 関数 | シェーダー | 描画 | 数式例 |
+| --- | --- | --- | --- |
+| `PRODUCT` | `effect.crossfire` | 参照セルから回転する掛け算の記号が飛び、結果セルで重なる | `=PRODUCT(A1:A3)` |
+| `POWER` | `effect.nova` | 光を蓄えた核から金色の光線が放射状に伸びる | `=POWER(2,8)` |
+| `MOD` | `effect.remainder` | 回転する数珠から光の粒が一つ外れ、中央に残る | `=MOD(17,5)` |
+| `ROUNDUP` | `effect.ascent` | 翡翠色の山形の光が三段に連なって上昇する | `=ROUNDUP(4.21,1)` |
+| `ROUNDDOWN` | `effect.descent` | 藍色の結晶が落ち、着地とともに二重の波紋が広がる | `=ROUNDDOWN(4.29,1)` |
+| `INDEX` | `effect.coordinates` | 参照セルの四隅が光り、行と列を示す青い線が結果セルで交差する | `=INDEX(A1:B3,2,1)` |
+| `MATCH` | `effect.echo` | 参照セルに紫の波紋が順番に広がり、結果セルに虫眼鏡が浮かぶ | `=MATCH(20,A1:A3,0)` |
+| `AND` | `effect.intersection` | 緑の輪が左右から近づき、重なる部分が輝く | `=AND(A1>0,A2>0)` |
+| `OR` | `effect.fork` | 参照セルから届く琥珀色の光が Y 字の分岐点で合流する | `=OR(A1>10,A2>10)` |
+| `NOT` | `effect.eclipse` | 影が円盤を横切り、金色の三日月が左右反転する | `=NOT(A1=0)` |
+| `LEFT` | `effect.westwind` | 青緑色の光の羽が左へ飛ぶ | `=LEFT("Arcanula",3)` |
+| `RIGHT` | `effect.eastwind` | 火花を引く朱色の矢が右へ飛ぶ | `=RIGHT("Arcanula",3)` |
+| `MID` | `effect.slice` | 桃色の刃が左右から寄り、ひし形を連ねた帯の中央を切り出す | `=MID("Arcanula",3,3)` |
+| `TEXTJOIN` | `effect.chain` | 参照セルから金の鎖が伸び、結果セルで二つの輪がつながる | `=TEXTJOIN("-",TRUE,A1:A3)` |
+
 #### 複数の関数とセルの同時発動
 
-`FunctionBatch` は 1 回の入力または再計算で発動した全呼び出しの関数名、結果セル、参照範囲を保持する。`SheetRenderer` が描画対象を先頭から `maxEffects` 件（既定で 3 件）に絞る。セルの列挙順に、各数式では外側から内側へ、同じ階層では左から右へ枠を使う。例えば `=IF(A1>0,SUM(B1:B3),AVERAGE(C1:C3))` は条件に応じて IF と SUM、または IF と AVERAGE の 2 件を使い、同じ結果セルに重ねる。上限を超えた演出は予約しない。
+`FunctionBatch` は 1 回の入力または再計算で発動した全呼び出しの関数名、結果セル、参照範囲を保持する。`SheetRenderer` が描画対象を先頭から `maxEffects` 件（既定で 5 件）に絞る。セルの列挙順に、各数式では外側から内側へ、同じ階層では左から右へ枠を使う。例えば `=IF(A1>0,SUM(B1:B3),AVERAGE(C1:C3))` は条件に応じて IF と SUM、または IF と AVERAGE の 2 件を使い、同じ結果セルに重ねる。上限を超えた演出は予約しない。
 
-`SheetRenderer.Present` は演出ごとに `ExcelWindowHost`、`SheetOverlay`、`OpenGLPass` を用意する。`OpenGLFrame.RenderBatch` は全件の準備後に1つの描画ループを開始し、各コマで全件に同じ進行度を渡す。既定では 50 コマで最大 3 件が同時に進む。演出ごとにプログラム、表示領域、フレームバッファを切り替えるため、同じ SUM でも参照点や合流点は独立する。停止や表示範囲の変更があれば全件を中断し、準備したリソースを解放する。
+`SheetRenderer.Present` は演出ごとに `ExcelWindowHost`、`SheetOverlay`、`OpenGLPass` を用意する。`OpenGLFrame.RenderBatch` は全件の準備後に1つの描画ループを開始し、各コマで全件に同じ進行度を渡す。既定では 50 コマで最大 5 件が同時に進む。演出ごとにプログラム、表示領域、フレームバッファを切り替えるため、同じ SUM でも参照点や合流点は独立する。停止や表示範囲の変更があれば全件を中断し、準備したリソースを解放する。
 
 #### 発動時の魔法名表示
 
@@ -773,8 +794,8 @@ Excel の関数と参照関係を GPU 描画用データに変換できるよう
 実行環境 | Windows 版 Excel、VBA、OpenGL 4.3 互換プロファイル
 コンテンツ | ローカルまたは HTTPS のライブラリを Power Query で Excel データモデルに格納
 シェーダー | Compute・Vertex・Fragment のソースを取得。プレビューとシート描画は Vertex と Fragment を使う
-対応関数 | [同梱の 18 関数](#登録した関数の常駐描画)。JSON の対応表で変更可能
-常駐描画 | 入力と再計算に応じた関数エフェクト（既定で最大 3 件を同時再生）と結果セルごとの魔法名
+対応関数 | [同梱の 32 関数](#登録した関数の常駐描画)。JSON の対応表で変更可能
+常駐描画 | 入力と再計算に応じた関数エフェクト（既定で最大 5 件を同時再生）と結果セルごとの魔法名
 表示先 | UserForm 内のプレビューとシート上のオーバーレイ
 
 ### Windows 版 Excel での確認項目
@@ -783,6 +804,7 @@ Excel の関数と参照関係を GPU 描画用データに変換できるよう
 
 - [ ] **初回読み込み**　新規ブックで `OpenArcanula` を実行し、**キャンセル** でクエリや接続が増えないことを確認する。ストアを開き直して **OK** を選ぶと、[データモデルの 4 テーブル](#72-データモデル)にデータが入る。ブックを保存して開き直し、再び `OpenArcanula` を実行すると、初回確認なしで一覧が表示される。
 - [ ] **入力と再計算**　**Start rendering** を押し、A1、A2、A3、C2 に順に 10、20、15、5 を入れる。D5 に `=SUM(A1:A3,C2)` を入力したとき（50）と、A1 を 15 に変えて再計算したとき（55）に、4 セルから D5 に光が集まる。結果が変わらない再計算では再生されない。
+- [ ] **同時発動の上限**　F1:F6 を選択し、`=SUM($A$1)` を **Ctrl + Enter** で一括入力する。F1:F5 の 5 件が同時に発動し、F6 は後からも再生されない。
 - [ ] **シート上の表示と復帰**　`StopArcanula` で監視を停止し、`OpenDebugForm` で `effect.ripple` を選ぶ。**PlayOverlay** では選択セルの中心から波紋が広がり、波紋の上をクリックすると背後のセルを選択できる。**PlayRefraction** の終了後は数字や罫線が元に戻る。スクロールなどで再生を中断した場合もフォームが再表示され、**PreviewShader** を使える。
 
 ### 描画基盤の拡張目標

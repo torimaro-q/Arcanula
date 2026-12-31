@@ -16,5 +16,19 @@
   {"FunctionName": "VLOOKUP", "ShaderID": "effect.scan"},
   {"FunctionName": "XLOOKUP", "ShaderID": "effect.compass"},
   {"FunctionName": "IFERROR", "ShaderID": "effect.shield"},
-  {"FunctionName": "LEN", "ShaderID": "effect.ruler"}
+  {"FunctionName": "LEN", "ShaderID": "effect.ruler"},
+  {"FunctionName": "PRODUCT", "ShaderID": "effect.crossfire"},
+  {"FunctionName": "POWER", "ShaderID": "effect.nova"},
+  {"FunctionName": "MOD", "ShaderID": "effect.remainder"},
+  {"FunctionName": "ROUNDUP", "ShaderID": "effect.ascent"},
+  {"FunctionName": "ROUNDDOWN", "ShaderID": "effect.descent"},
+  {"FunctionName": "INDEX", "ShaderID": "effect.coordinates"},
+  {"FunctionName": "MATCH", "ShaderID": "effect.echo"},
+  {"FunctionName": "AND", "ShaderID": "effect.intersection"},
+  {"FunctionName": "OR", "ShaderID": "effect.fork"},
+  {"FunctionName": "NOT", "ShaderID": "effect.eclipse"},
+  {"FunctionName": "LEFT", "ShaderID": "effect.westwind"},
+  {"FunctionName": "RIGHT", "ShaderID": "effect.eastwind"},
+  {"FunctionName": "MID", "ShaderID": "effect.slice"},
+  {"FunctionName": "TEXTJOIN", "ShaderID": "effect.chain"}
 ]

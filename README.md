@@ -23,7 +23,7 @@ Inscribe `=SUM(A1:A3)` in a cell. Press **Enter** to seal the spell. Three rays 
 | ![SUM — Blue light flows from the referenced cells to the result / 参照セルから集まる青い光](docs/sum-convergence.webp) | ![IF — Yellow lightning strikes from the cell that controls the branch / 条件セルから走る黄色い電撃](docs/if-branches.webp) |
 
 <details>
-<summary>More demos (16) / ほかの関数デモを見る（16件）</summary>
+<summary>More demos (30) / ほかの関数デモを見る（30件）</summary>
 
 | **AVERAGE** · [`effect.mean`](ShaderLibrary/shaders/effects/mean.frag) | **MAX** · [`effect.ripple`](ShaderLibrary/shaders/effects/ripple.frag) |
 | --- | --- |
@@ -56,6 +56,34 @@ Inscribe `=SUM(A1:A3)` in a cell. Press **Enter** to seal the spell. Three rays 
 | **IFERROR** · [`effect.shield`](ShaderLibrary/shaders/effects/shield.frag) | **LEN** · [`effect.ruler`](ShaderLibrary/shaders/effects/ruler.frag) |
 | --- | --- |
 | ![IFERROR — A green shield unfolds over the result / 結果セルを守る緑の盾](docs/demos/iferror.webp) | ![LEN — A luminous ruler extends in both directions / 左右に伸びる光のものさし](docs/demos/len.webp) |
+
+| **PRODUCT** · [`effect.crossfire`](ShaderLibrary/shaders/effects/crossfire.frag) | **POWER** · [`effect.nova`](ShaderLibrary/shaders/effects/nova.frag) |
+| --- | --- |
+| ![PRODUCT — Spinning multiplication signs fly from the inputs and merge at the result / 参照セルから回転する掛け算の記号が飛び、結果セルで重なる](docs/demos/product.webp) | ![POWER — A glowing core erupts into a crown of golden rays / 光を蓄えた核から金色の光線が放射状に伸びる](docs/demos/power.webp) |
+
+| **MOD** · [`effect.remainder`](ShaderLibrary/shaders/effects/remainder.frag) | **ROUNDUP** · [`effect.ascent`](ShaderLibrary/shaders/effects/ascent.frag) |
+| --- | --- |
+| ![MOD — One bead leaves a spinning ring and comes to rest at the center / 回転する数珠から光の粒が一つ外れ、中央に残る](docs/demos/mod.webp) | ![ROUNDUP — Three emerald chevrons rise in formation / 翡翠色の山形の光が三段に連なって上昇する](docs/demos/roundup.webp) |
+
+| **ROUNDDOWN** · [`effect.descent`](ShaderLibrary/shaders/effects/descent.frag) | **INDEX** · [`effect.coordinates`](ShaderLibrary/shaders/effects/coordinates.frag) |
+| --- | --- |
+| ![ROUNDDOWN — A falling indigo crystal lands in a pair of ripples / 藍色の結晶が落ち、着地とともに二重の波紋が広がる](docs/demos/rounddown.webp) | ![INDEX — Blue row and column guides intersect at the result / 参照セルの四隅が光り、行と列を示す青い線が結果セルで交差する](docs/demos/index.webp) |
+
+| **MATCH** · [`effect.echo`](ShaderLibrary/shaders/effects/echo.frag) | **AND** · [`effect.intersection`](ShaderLibrary/shaders/effects/intersection.frag) |
+| --- | --- |
+| ![MATCH — Violet pulses sweep the references as a magnifying glass takes shape / 参照セルに紫の波紋が順番に広がり、結果セルに虫眼鏡が浮かぶ](docs/demos/match.webp) | ![AND — The overlap of two green rings lights up / 緑の輪が左右から近づき、重なる部分が輝く](docs/demos/and.webp) |
+
+| **OR** · [`effect.fork`](ShaderLibrary/shaders/effects/fork.frag) | **NOT** · [`effect.eclipse`](ShaderLibrary/shaders/effects/eclipse.frag) |
+| --- | --- |
+| ![OR — Amber pulses meet at a fork of light / 参照セルから届く琥珀色の光が Y 字の分岐点で合流する](docs/demos/or.webp) | ![NOT — A passing shadow flips a golden crescent from one side to the other / 影が円盤を横切り、金色の三日月が左右反転する](docs/demos/not.webp) |
+
+| **LEFT** · [`effect.westwind`](ShaderLibrary/shaders/effects/westwind.frag) | **RIGHT** · [`effect.eastwind`](ShaderLibrary/shaders/effects/eastwind.frag) |
+| --- | --- |
+| ![LEFT — A turquoise feather sweeps to the left / 青緑色の光の羽が左へ飛ぶ](docs/demos/left.webp) | ![RIGHT — A fiery arrow streaks right with a trail of sparks / 火花を引く朱色の矢が右へ飛ぶ](docs/demos/right.webp) |
+
+| **MID** · [`effect.slice`](ShaderLibrary/shaders/effects/slice.frag) | **TEXTJOIN** · [`effect.chain`](ShaderLibrary/shaders/effects/chain.frag) |
+| --- | --- |
+| ![MID — Two pink blades isolate the center of a diamond ribbon / 桃色の刃が左右から寄り、ひし形を連ねた帯の中央を切り出す](docs/demos/mid.webp) | ![TEXTJOIN — Golden chains extend from the references and link at the result / 参照セルから金の鎖が伸び、結果セルで二つの輪がつながる](docs/demos/textjoin.webp) |
 
 </details>
 
@@ -142,7 +170,7 @@ In the store, set **Spell names** to `Composite` for formulas with multiple func
 
 ### Functions and effects
 
-Arcanula watches visible cells in this workbook whose formulas start with a registered function. It reacts when you enter a formula, a result changes, or an `IF` switches branches. By default, up to three effects play at once.
+Arcanula watches visible cells in this workbook whose formulas start with a registered function. It reacts when you enter a formula, a result changes, or an `IF` switches branches. By default, up to five effects play at once.
 
 To give another function an existing effect, [edit the mapping](ShaderLibrary/powerquery/README.md#publishing-worksheet-effects) in [effect-mappings.json](ShaderLibrary/effect-mappings.json). Choose **Update library** and then **Start rendering**. The change takes effect without rebuilding the workbook.
 
@@ -156,8 +184,8 @@ To give another function an existing effect, [edit the mapping](ShaderLibrary/po
 ### Try your own effects
 
 1. Clone this repository. In `OpenArcanula`, choose **Browse...** and select the clone or its `ShaderLibrary` folder. If the first-run prompt points elsewhere, choose **Cancel** first.
-2. Ask Codex in that clone to use the [Arcanula effects skill](skills/arcanula-effects/SKILL.md). For example, “Give PRODUCT a trail of golden sparks that spirals into the result cell.”
-3. Choose **Update library** → **Start rendering**. Put numbers in A1:A3 and enter `=PRODUCT(A1:A3)` in D5. Repeat the update after editing the files.
+2. Ask Codex in that clone to use the [Arcanula effects skill](skills/arcanula-effects/SKILL.md). For example, “Give MEDIAN a trail of golden sparks that spirals into the result cell.”
+3. Choose **Update library** → **Start rendering**. Put numbers in A1:A3 and enter `=MEDIAN(A1:A3)` in D5. Repeat the update after editing the files.
 
 With the shared vertex shader, a new effect needs one `.frag` file and entries in `manifest.json` and `effect-mappings.json`. To switch back, select **GitHub** (or **Published URL**) under **Library source** and update again. Save the workbook to keep the selected source.
 
@@ -267,7 +295,7 @@ D5 に次の数式を入力します。
 
 ### 関数とエフェクト
 
-VBA が数式の入力、計算結果の変化、`IF` の分岐の切り替わりを検出し、OpenGL で既定では一度に最大 3 件のエフェクトを描きます。監視対象は、このブックの表示範囲内で、数式の先頭が登録済みの関数になっているセルです。
+VBA が数式の入力、計算結果の変化、`IF` の分岐の切り替わりを検出し、OpenGL で既定では一度に最大 5 件のエフェクトを描きます。監視対象は、このブックの表示範囲内で、数式の先頭が登録済みの関数になっているセルです。
 
 既存のエフェクトを別の関数に割り当てるには、[関数の追加手順](ShaderLibrary/powerquery/README.md#publishing-worksheet-effects)に沿って [effect-mappings.json](ShaderLibrary/effect-mappings.json) を編集し、**Update library** → **Start rendering** で反映します。ブックの再ビルドは不要です。
 
@@ -283,8 +311,8 @@ README の関数デモもこの対応表から生成します。関連ファイ�
 ### 自分のエフェクトを試す
 
 1. このリポジトリをクローンします。`OpenArcanula` でストアを開き、**Browse...** からクローンのルートか `ShaderLibrary` を選びます。初回の確認が別の取得先を示していたら、先に**キャンセル**を選びます。
-2. クローンで Codex を開き、[関数エフェクト用 Skill](skills/arcanula-effects/SKILL.md) を使って、例えば「PRODUCT に、金色の火花がらせんを描きながら結果セルに集まる演出を追加して」と依頼します。
-3. **Update library** → **Start rendering** を押し、A1:A3 に数値を入れて、D5 に `=PRODUCT(A1:A3)` と入力します。ファイルを編集したら、もう一度ストアで更新します。
+2. クローンで Codex を開き、[関数エフェクト用 Skill](skills/arcanula-effects/SKILL.md) を使って、例えば「MEDIAN に、金色の火花がらせんを描きながら結果セルに集まる演出を追加して」と依頼します。
+3. **Update library** → **Start rendering** を押し、A1:A3 に数値を入れて、D5 に `=MEDIAN(A1:A3)` と入力します。ファイルを編集したら、もう一度ストアで更新します。
 
 共通の頂点シェーダーを使えば、新しい演出に必要なのは `.frag` 1 本と `manifest.json`、`effect-mappings.json` の編集だけです。配布版に戻すには **Library source** で **GitHub**（独自の配布先なら **Published URL**）を選んで更新します。ブックを保存すると取得先も残ります。
 
