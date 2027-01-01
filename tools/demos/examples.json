@@ -78,5 +78,23 @@
     "result": 102
   },
   "IFERROR": {"args": "A1/B1,0", "cells": {"A1": 12, "B1": 0}, "result": 0},
-  "LEN":     {"args": "A1", "input": "Arcanula", "result": 8}
+  "LEN":     {"args": "A1", "input": "Arcanula", "result": 8},
+  "PRODUCT":   {"args": "A1:A3", "cells": {"A1": 10, "A2": 20, "A3": 15}, "result": 3000},
+  "POWER":     {"args": "A1,B1", "cells": {"A1": 2, "B1": 8}, "result": 256},
+  "MOD":       {"args": "A1,B1", "cells": {"A1": 17, "B1": 5}, "result": 2},
+  "ROUNDUP":   {"args": "A1,1", "input": 4.21, "result": 4.3},
+  "ROUNDDOWN": {"args": "A1,1", "input": 4.29, "result": 4.2},
+  "INDEX": {
+    "args": "A1:B3,2,1",
+    "cells": {"A1": 10, "A2": 20, "A3": 15, "B1": 30, "B2": 45, "B3": 60},
+    "result": 20
+  },
+  "MATCH":    {"args": "20,A1:A3,0", "cells": {"A1": 10, "A2": 20, "A3": 15}, "result": 2},
+  "AND":      {"args": "A1>0,A2>0", "cells": {"A1": 10, "A2": 20}, "result": "TRUE"},
+  "OR":       {"args": "A1>10,A2>10", "cells": {"A1": 10, "A2": 20}, "result": "TRUE"},
+  "NOT":      {"args": "A1=0", "input": 0, "result": "FALSE"},
+  "LEFT":     {"args": "A1,3", "input": "Arcanula", "result": "Arc"},
+  "RIGHT":    {"args": "A1,3", "input": "Arcanula", "result": "ula"},
+  "MID":      {"args": "A1,3,3", "input": "Arcanula", "result": "can"},
+  "TEXTJOIN": {"args": "\"-\",TRUE,A1:A3", "cells": {"A1": 10, "A2": 20, "A3": 15}, "result": "10-20-15"}
 }

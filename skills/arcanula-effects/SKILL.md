@@ -11,7 +11,19 @@ description: Arcanula の Excel 関数にシート上の演出を割り当てる
 
 - 既存の演出を使うときは `ShaderLibrary/effect-mappings.json` に `{"FunctionName":"MEDIAN","ShaderID":"effect.converge"}` のような行を追加する。`Range.Formula` の英語名を使い、前後の空白と大小文字を無視して一意にする。既に登録済みなら対象行を更新する。
 - 新しい演出を作るときは `ShaderLibrary/shaders/effects/` に .frag を置き、`manifest.json` の `shaders` に一意の ID で追加してから関数に割り当てる。既存 ID を共有する関数の一部だけを変えたいときは、専用の ID とファイルを分ける。GLSL と JSON は UTF-8 で保存し、ソースパスはライブラリからの相対パスを使う。
-- 試作は原則として GLSL と JSON の変更だけで完結させる。開発者が明示的に依頼した場合を除き、ブック、VBA、Power Query、生成済みギャラリーは変更しない。
+- 試作は原則として GLSL と JSON の変更だけで完結させる。生成済みギャラリーを更新するのは、関数を正式に追加するとき、または更新を明示的に依頼されたときに限る。
+- 開発者が明示的に依頼した場合を除き、ブック、VBA、Power Query は変更しない。
+
+## デモと Playground の連携
+
+- 関数を正式に追加するときは、既存の演出を再利用する場合も、README のデモと Playground が共有する [examples.json](../../tools/demos/examples.json) に例を登録する。キーは `FunctionName` を大文字にしたものを使う。
+- 引数は `args`（数式全体なら `formula`）、入力値は `input`（A1 のみ）または `cells`、計算結果は `result` に指定する。参照元の演出が分かるようにセル参照を優先し、入力は A1:E7 のうち結果セル D5 を除く範囲に置く。
+
+```json
+{
+  "MEDIAN": {"args": "A1:A3", "cells": {"A1": 10, "A2": 20, "A3": 15}, "result": 15}
+}
+```
 
 ## シート描画の契約
 
@@ -38,6 +50,8 @@ description: Arcanula の Excel 関数にシート上の演出を割り当てる
 ## 検証と試し方
 
 1. ルートで PowerShell から `./Tests/Test-EffectMappings.ps1` を実行する。静的検査に合格しても GLSL のコンパイルとリンクは別途確認する。
-2. 描画環境が使える場合は、編集後の `ShaderLibrary/`、`tools/demos/`、`README.md` を一時フォルダーにコピーし、そこで `python3 -B tools/demos/generate.py` を実行する。依存ライブラリは[デモ生成ワークフロー](../../.github/workflows/function-demos.yml)を参照。生成された WebP を確認する。必要なら一時コピーの `tools/demos/examples.json` に例を追加する。模擬シートでの再生と Windows 版 Excel での動作確認を区別して報告する。
-3. ユーザーに、使用した関数・ID、試す数式、期待する演出、検証結果を伝える。取得先の切り替えは [README の手順](../../README.md#自分のエフェクトを試す)に従う。
+2. `python3 -B tools/demos/generate.py` でデモを生成する。依存ライブラリは[デモ生成ワークフロー](../../.github/workflows/function-demos.yml)を参照。入力例がなくても生成は成功するため、WebP に意図した数式と結果が表示されることを確認する。
+   - 試作やプレビューのみの場合は、編集後の `ShaderLibrary/`、`tools/demos/`、`README.md` を一時フォルダーにコピーし、そこで実行する。必要な入力例も一時コピーに追加する。
+   - 正式な関数追加時はリポジトリのルートで実行し、該当する WebP と `README.md` のデモ一覧の差分を変更に含める。`python3 -B tools/demos/generate.py --check` で再生成による差分が残っていないことを確認する。ローカルで描画できない場合は [README の開発手順](../../README.md#開発)に沿って CI のパッチを使う。
+3. ユーザーに、使用した関数・ID、試す数式、期待する演出、検証結果を伝える。模擬シートでの再生と Windows 版 Excel での動作確認を区別して報告する。取得先の切り替えは [README の手順](../../README.md#自分のエフェクトを試す)に従う。
 4. ストアで **Browse...** から編集したクローン直下または `ShaderLibrary` を選び、**Update library** → **Start rendering**。表示中のセルに登録関数から始まる式を入力する。最初の取得先を変える場合は確認をキャンセルして先にフォルダーを選ぶ。既に設定済みなら、ファイルを保存するたびにストアで再度更新すればよい。
