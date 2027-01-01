@@ -1,0 +1,331 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Arcanula 取扱説明書</title>
+<style>
+body { margin:0; min-height:100vh; min-height:100svh; display:grid; place-items:center; background:#172239 }
+main { width:100%; max-width:760px; min-width:0; --page-width:clamp(216px,calc((100svh - 84px) / 1.9),310px) }
+</style>
+</head>
+<body>
+<main>
+<div class="manual" lang="ja" role="group" aria-label="Arcanula 取扱説明書。下のボタンまたは左右の矢印キーでページをめくれます">
+  <input id="pg1" type="radio" name="page" aria-label="表紙" checked>
+  <input id="pg2" type="radio" name="page" aria-label="1 はじめに">
+  <input id="pg3" type="radio" name="page" aria-label="2 操作方法">
+  <input id="pg4" type="radio" name="page" aria-label="3 攻撃魔法">
+  <input id="pg5" type="radio" name="page" aria-label="4 補助魔法">
+  <input id="pg6" type="radio" name="page" aria-label="5 合体魔法">
+  <input id="pg7" type="radio" name="page" aria-label="6 よくあるご質問">
+  <input id="pg8" type="radio" name="page" aria-label="裏表紙">
+  <div class="stage">
+    <div class="book">
+      <div class="leaf l1">
+        <section class="page cover">
+          <div class="series"><b>関数魔導書</b><span>AC-001</span></div>
+          <h2><span class="sr">ARCANULA</span><span class="logo" aria-hidden="true"><i></i><i></i><i></i><i></i></span></h2>
+          <div class="subtitle">◆　表計算の魔導書　◆</div>
+          <div class="sky" aria-hidden="true">
+            <div class="moon"></div><div class="stars"></div>
+            <div class="ridge"></div><div class="ridge near"></div><div class="floor"></div>
+            <span class="mage" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
+          </div>
+          <div class="band">取扱説明書</div>
+          <div class="edition">FOR WINDOWS　・　１人用</div>
+          <label for="pg2" class="open" aria-label="表紙をめくる"></label>
+        </section>
+        <section class="page back">
+          <h3>はじめに</h3>
+          <p>このたびは「Arcanula」をお選びいただき、誠にありがとうございます。</p>
+          <div class="talk"><span class="mage" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><strong>よく来た、経理よ。<br>月末じゃ。</strong></div>
+          <p>Excel で数式をとなえ、今月の売上をひとつのセルに集めましょう。</p>
+          <div class="note"><b>冒険のまえに</b>ほかのブックを保存して閉じ、テスト用ブックでお遊びください。</div>
+          <div class="folio">1</div>
+          <label class="corner" for="pg1" aria-label="前に戻る"></label>
+        </section>
+      </div>
+      <div class="leaf l2">
+        <section class="page">
+          <h3>操作方法</h3>
+          <p>ブラウザー版の Playground では、次の操作で魔法を試せます。</p>
+          <dl class="keys">
+            <dt><kbd>Enter</kbd></dt><dd>選んだ魔法をとなえます。<b>Cast</b> でも可。</dd>
+            <dt><kbd>A1</kbd></dt><dd>IF の合計と平均を切り替えます。</dd>
+            <dt><kbd>空きマス</kbd></dt><dd>結果セルを移動します。雷もついてきます。</dd>
+          </dl>
+          <div class="tip">※ キーボードを強くたたいても、威力は変わりません。</div>
+          <div class="folio">2</div>
+          <label class="corner" for="pg4" aria-label="次に進む"></label>
+        </section>
+        <section class="page back">
+          <h3>攻撃魔法</h3>
+          <div class="spell"><i class="zap"></i><div><b>IF</b><small>雷</small><p>条件のセルから電撃を放ちます。条件が偽でも放ちます。</p></div></div>
+          <div class="spell"><i class="ice"></i><div><b>MIN</b><small>氷</small><p>氷の結晶が集まります。最低気温の集計に最適です。</p></div></div>
+          <div class="spell"><i class="star"></i><div><b>POWER</b><small>光</small><p>金色の光線が広がります。２の８乗の場合、威力は 256 です。</p></div></div>
+          <div class="folio">3</div>
+          <label class="corner" for="pg3" aria-label="前に戻る"></label>
+        </section>
+      </div>
+      <div class="leaf l3">
+        <section class="page">
+          <h3>補助魔法</h3>
+          <div class="spell"><i class="shield"></i><div><b>IFERROR</b><small>守</small><p>結果セルを盾で守ります。エラーがなくても念のために出ます。</p></div></div>
+          <div class="spell"><i class="ruler"></i><div><b>LEN</b><small>測</small><p>光のものさしで文字数を数えます。空白も１文字です。</p></div></div>
+          <div class="spell"><i class="ring"></i><div><b>AND</b><small>結</small><p>ふたつの輪が重なります。全員の同意が必要です。</p></div></div>
+          <div class="folio">4</div>
+          <label class="corner" for="pg6" aria-label="次に進む"></label>
+        </section>
+        <section class="page back">
+          <h3>合体魔法</h3>
+          <p>複数の関数を組み合わせると、魔法に名前がつきます。</p>
+          <div class="combo"><code>=SUM(A1:A3)</code><b>SUM</b><code>=SUM(SUM(SUM(A1:A3)))</code><b>SU<em>UU</em>M</b></div>
+          <p>同じ関数が続くと母音が伸びます。</p>
+          <div class="tip">※ 合計は増えません。</div>
+          <div class="folio">5</div>
+          <label class="corner" for="pg5" aria-label="前に戻る"></label>
+        </section>
+      </div>
+      <div class="leaf l4">
+        <section class="page">
+          <h3>よくあるご質問</h3>
+          <dl class="qa">
+            <dt>雷が落ちるのに、計算結果が 45 のままです。</dt>
+            <dd>合計と平均がともに 45 のときも、IF の分岐が変われば雷は落ちます。正常です。</dd>
+            <dt>雷はどこから来るのですか。</dt>
+            <dd>Power Query で読み込んだシェーダーを使い、OpenGL で描いています。</dd>
+            <dt>魔法を使えないときは？</dt>
+            <dd>通常の表計算が可能です。</dd>
+          </dl>
+          <div class="folio">6</div>
+          <label class="corner" for="pg8" aria-label="次に進む"></label>
+        </section>
+        <section class="page back last">
+          <div class="series"><b>関数魔導書</b><span>AC-001</span></div>
+          <div class="end">◆　冒険のおわりに　◆</div>
+          <span class="mage" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
+          <p>おつかれさまでした。<br><br>長時間の魔法は避け、6時間に45分以上の小休止をしてください。</p>
+          <div class="credits"><b>ARCANULA</b><br>github.com/torimaro-q/Arcanula</div>
+        </section>
+      </div>
+    </div>
+  </div>
+  <div class="pad" aria-live="polite">
+    <div class="s1"><span></span><b>表紙</b><label for="pg2">ひらく ▶</label></div>
+    <div class="s2"><label for="pg1">◀ もどる</label><b>1<span> – 2</span></b><label class="wide" for="pg4">つぎへ ▶</label><label class="thin" for="pg3">つぎへ ▶</label></div>
+    <div class="s3"><label class="wide" for="pg1">◀ もどる</label><label class="thin" for="pg2">◀ もどる</label><b><span>1 – </span>2</b><label for="pg4">つぎへ ▶</label></div>
+    <div class="s4"><label for="pg3">◀ もどる</label><b>3<span> – 4</span></b><label class="wide" for="pg6">つぎへ ▶</label><label class="thin" for="pg5">つぎへ ▶</label></div>
+    <div class="s5"><label class="wide" for="pg3">◀ もどる</label><label class="thin" for="pg4">◀ もどる</label><b><span>3 – </span>4</b><label for="pg6">つぎへ ▶</label></div>
+    <div class="s6"><label for="pg5">◀ もどる</label><b>5<span> – 6</span></b><label class="wide" for="pg8">つぎへ ▶</label><label class="thin" for="pg7">つぎへ ▶</label></div>
+    <div class="s7"><label class="wide" for="pg5">◀ もどる</label><label class="thin" for="pg6">◀ もどる</label><b><span>5 – </span>6</b><label for="pg8">つぎへ ▶</label></div>
+    <div class="s8"><label for="pg7">◀ もどる</label><b>裏表紙</b><label for="pg1">表紙へ</label></div>
+  </div>
+</div>
+<style>
+.manual {
+  --ink:#22203e; --paper:#fff1ce; --red:#ad3224; --sea:#00645f; --gold:#ffce61;
+  box-sizing:border-box; padding:14px 12px 11px; overflow:hidden;
+  background:linear-gradient(#829ad511 1px,transparent 1px) center/24px 24px,
+             linear-gradient(90deg,#829ad511 1px,transparent 1px) center/24px 24px,
+             radial-gradient(ellipse at 50% 30%,#35425e,#172239 79%);
+  color:var(--ink); font:600 14px/1.63 "Yu Gothic","Hiragino Kaku Gothic ProN",system-ui,sans-serif;
+  text-align:left; -webkit-tap-highlight-color:transparent; -webkit-text-size-adjust:100%;
+}
+.manual * { box-sizing:border-box }
+.manual :where(h2,h3,p,dl,dt,dd) { margin:0 }
+.manual>input,.manual .sr { position:absolute; width:1px; height:1px; clip-path:inset(50%); overflow:hidden }
+/* A single page is 10:19. The embed reserves room for the controls. */
+.manual .stage { position:relative; max-width:calc(2 * var(--page-width,216px)); aspect-ratio:20 / 19; margin:auto }
+.manual .book { position:absolute; inset:0; transition:transform .72s ease-in-out }
+#pg1:checked~.stage .book { transform:translateX(-25%) }
+#pg8:checked~.stage .book { transform:translateX(25%) }
+.manual .leaf {
+  position:absolute; width:50%; left:50%; height:100%; container-type:inline-size; transform-origin:left center;
+  transform:perspective(1900px) rotateY(0); transform-style:preserve-3d;
+  z-index:var(--layer); transition:transform .72s cubic-bezier(.43,.05,.38,.98),z-index 0s .36s;
+}
+.manual .l1 { --layer:4 }
+.manual .l2 { --layer:3 }
+.manual .l3 { --layer:2 }
+.manual .l4 { --layer:1 }
+#pg1:not(:checked)~.stage .l1,
+:is(#pg4,#pg5,#pg6,#pg7,#pg8):checked~.stage .l2,
+:is(#pg6,#pg7,#pg8):checked~.stage .l3,
+#pg8:checked~.stage .l4 {
+  transform:perspective(1900px) rotateY(-180deg); z-index:calc(9 - var(--layer))
+}
+.manual .page {
+  position:absolute; inset:0; padding:7cqw 5.7cqw 14cqw 7cqw; overflow:hidden; isolation:isolate;
+  font-size:6cqw; line-height:1.55;
+  background:radial-gradient(#97692712 .65px,transparent .8px) 0 0/3px 3px,var(--paper);
+  box-shadow:1px 2px #c7b89a,2px 3px #fff2cf,3px 4px #99815c,4px 10px 15px #050b1c52;
+  border-radius:1px 6px 5px 1px; backface-visibility:hidden; -webkit-backface-visibility:hidden
+}
+.manual .back {
+  transform:rotateY(180deg); padding-left:5.7cqw; padding-right:7cqw; border-radius:5px 1px 1px 5px;
+  box-shadow:-1px 2px #c7b89a,-2px 3px #fff2cf,-3px 4px #99815c,-4px 10px 15px #050b1c52
+}
+.manual .page:after {
+  content:""; pointer-events:none; position:absolute; inset:0; z-index:4;
+  background:linear-gradient(to right,#301b1a45,transparent 6%,#fff9d324 8%,transparent 14%,transparent 96%,#60282012);
+}
+.manual .back:after { transform:scaleX(-1) }
+.manual .page:before {
+  content:""; pointer-events:none; position:absolute; height:52%; width:1px;
+  top:18%; left:2px; border-block:10cqw solid #382e246b; z-index:5
+}
+.manual .back:before { left:auto; right:2px }
+.manual .folio {
+  position:absolute; bottom:4cqw; left:9cqw; right:9cqw; display:flex; align-items:center;
+  gap:9px; text-align:center; color:var(--red); font:bold 6cqw/1.2 monospace
+}
+.manual .folio:before,.manual .folio:after { content:""; flex:1; border-top:1px solid #b89e75 }
+.manual .corner { position:absolute; z-index:6; bottom:0; right:0; width:48px; height:48px; cursor:pointer }
+.manual .back .corner { left:0; transform:scaleX(-1) }
+.manual .corner:after {
+  content:""; position:absolute; right:0; bottom:0; width:16px; height:16px;
+  background:linear-gradient(135deg,transparent 49%,#ad8554 50%,#ffe2a0 56%,#fff4dd 95%);
+  transform:translateZ(0); transform-origin:bottom right; transition:transform .2s ease-out
+}
+.manual .corner:hover:after { transform:scale(2) }
+.manual .page h3 {
+  color:var(--paper); background:var(--red); text-align:center; font-size:7.5cqw; font-weight:900;
+  line-height:15cqw; margin:0 0 5cqw; letter-spacing:.06em; position:relative;
+  clip-path:polygon(0 0,100% 0,calc(100% - 8px) 50%,100% 100%,0 100%,8px 50%)
+}
+.manual h3:before,.manual h3:after { content:"◆"; padding:0 3cqw; color:var(--gold); font-size:5.6cqw; vertical-align:.12em }
+.manual .page.cover,.manual .page.last {
+  background:#17214b; padding:0; color:var(--paper); text-align:center;
+  border:4px solid #edbd64; outline:2px solid #161735; outline-offset:-6px
+}
+.manual .cover:before,.manual .last:before { display:none }
+.manual .series {
+  display:flex; justify-content:space-between; align-items:center; background:#c13a32;
+  margin:2px 2px 0; padding:2cqw 3.5cqw; font:bold 5.6cqw/1.6 monospace; letter-spacing:.04em;
+  border-bottom:2px solid var(--gold)
+}
+.manual .cover { display:flex; flex-direction:column }
+.manual .cover h2 { display:grid; place-items:center; margin:7cqw 0 4cqw }
+.manual .logo,.manual .mage { position:relative; display:block }
+.manual .logo { width:47em; height:7em; font-size:4px; font-size:round(down,1.92cqw,1px); filter:drop-shadow(0 4px #93253a) drop-shadow(0 2px #0b1029) }
+.manual :is(.mage,.logo) i { display:block; position:absolute; top:0; left:0; width:1em; height:1em; color:inherit }
+.manual .mage { width:29em; height:32em; font-size:5px; font-size:round(nearest,2.3cqw,1px); margin:auto }
+.manual .subtitle { color:#ffeab3; font:bold 6.3cqw/1.7 "Yu Mincho",serif; letter-spacing:.12em }
+.manual .sky {
+  position:relative; flex:1; margin:0 2px; overflow:hidden;
+  background:linear-gradient(#17214b 1%,#263d74 43%,#5264a0 43% 55%,#aa83a1 55% 64%,#ffae72 64%)
+}
+.manual .moon {
+  width:61cqw; height:61cqw; position:absolute; left:50%; transform:translateX(-50%); top:9%;
+  background:linear-gradient(#fff7b5 50%,#ffe093 50% 63%,#ffca75 63%);
+  clip-path:polygon(35% 0,65% 0,65% 4%,75% 4%,75% 10%,85% 10%,85% 15%,90% 15%,90% 25%,96% 25%,96% 35%,100% 35%,100% 65%,96% 65%,96% 75%,90% 75%,90% 85%,85% 85%,85% 90%,75% 90%,75% 96%,65% 96%,65% 100%,35% 100%,35% 96%,25% 96%,25% 90%,15% 90%,15% 85%,10% 85%,10% 75%,4% 75%,4% 65%,0 65%,0 35%,4% 35%,4% 25%,10% 25%,10% 15%,15% 15%,15% 10%,25% 10%,25% 4%,35% 4%)
+}
+.manual .stars { position:absolute; color:#fff799; width:1.2cqw; height:1.2cqw; left:50%; top:12%;
+  box-shadow:-42cqw 20cqw,-40cqw 1cqw,-29cqw 8cqw,-33cqw 25cqw,-41cqw 31cqw,31cqw 3cqw,43cqw 18cqw,36cqw 22cqw,44cqw 1cqw,21cqw -5cqw,-26cqw -3cqw }
+.manual .stars:before,.manual .stars:after { content:""; position:absolute; left:-38cqw; top:12cqw; width:1.6cqw; height:1.6cqw; background:#fff799; box-shadow:1.6cqw 0,-1.6cqw 0,0 1.6cqw,0 -1.6cqw,0 3.2cqw,0 -3.2cqw }
+.manual .stars:after { left:36cqw; top:9cqw }
+.manual .ridge { position:absolute; bottom:8%; width:100%; height:52%; background:#353975;
+  clip-path:polygon(0 34%,9% 9%,16% 27%,19% 22%,33% 62%,51% 78%,72% 44%,82% 18%,85% 27%,92% 1%,100% 23%,100% 100%,0 100%) }
+.manual .near { bottom:3px; background:#111d45; transform:scaleX(-1) scaleY(.69) }
+.manual .floor { position:absolute; bottom:0; width:100%; height:19%;
+  background:repeating-linear-gradient(0deg,#266382 0 2px,transparent 2px 10px),repeating-linear-gradient(90deg,#266382 0 2px,transparent 2px 30px),#142952;
+  transform:perspective(70px) rotateX(49deg) scaleX(1.6); border-top:4px solid #56b5bc }
+.manual .sky .mage { position:absolute; bottom:8%; inset-inline:0; filter:drop-shadow(3px 3px #11132c) }
+.manual .band { margin:0 2px; background:#f6d68a; border-block:4px double #1d2041; color:#202041;
+  font:900 10cqw/16cqw "Yu Mincho","Noto Serif CJK JP",serif; letter-spacing:.32em; text-indent:.32em }
+.manual .edition { font:bold 5.6cqw/15cqw monospace; letter-spacing:.04em }
+.manual .open { position:absolute; z-index:9; inset:0; cursor:pointer }
+.manual .talk { display:flex; gap:3cqw; align-items:center; justify-content:center; background:#20234a;
+  border:3px double var(--paper); color:#fff1cd; margin:4cqw 0; padding:2.6cqw 1cqw; line-height:1.55 }
+.manual .talk .mage { font-size:2px; font-size:round(down,.98cqw,1px); margin:0 }
+.manual .talk strong { font-size:5.6cqw; white-space:nowrap; letter-spacing:-.02em }
+.manual .page p,.manual .note,.manual .tip,.manual .keys dd { text-wrap:balance }
+.manual .note { font-size:5.6cqw; line-height:1.5; margin-top:5cqw; border:2px solid var(--sea); padding:2.3cqw 3cqw }
+.manual .note b { background:var(--sea); color:var(--paper); margin:-2.3cqw -3cqw 1.5cqw; padding:1px 3cqw; display:block }
+.manual .keys { display:grid; grid-template-columns:27cqw 1fr; gap:5cqw 3.5cqw; align-items:center; margin:6cqw 0 }
+.manual .keys dd { font-size:5.7cqw }
+.manual kbd { display:block; text-align:center; padding:2cqw 0; border-radius:5px; color:var(--ink); background:#fff9e6; border:2px solid; box-shadow:0 3px var(--ink); font:bold 5.6cqw/1.4 monospace }
+.manual .tip { margin-top:6cqw; padding:3cqw; border-block:2px dotted #ac775f; color:var(--red); font-size:5.7cqw }
+.manual .spell { min-height:48cqw; display:flex; align-items:center; gap:3.6cqw; padding:3cqw 0 }
+.manual .spell+.spell { border-top:2px dotted #b29261 }
+.manual .spell b { font:900 7.6cqw/1 monospace; color:var(--sea) }
+.manual .spell small { margin-left:3cqw; padding:1px 1.8cqw; background:var(--red); color:var(--paper); font-size:5.6cqw; vertical-align:.1em }
+.manual .spell p { margin-top:1.5cqw; font-size:5.7cqw; line-height:1.5 }
+.manual .spell i { display:grid; place-items:center; flex:0 0 19cqw; height:19cqw; border:3px double var(--gold); background:#1f244b }
+.manual .spell i:after { content:""; width:13cqw; height:13cqw }
+.manual .zap:after { background:linear-gradient(100deg,#fffba4 50%,#ffb62c 50%); clip-path:polygon(53% 0,95% 0,55% 40%,81% 40%,17% 100%,36% 55%,10% 55%) }
+.manual .ice:after { background:linear-gradient(120deg,#aff 50%,#60b3ff 50%); clip-path:polygon(50% 0,74% 33%,61% 69%,95% 45%,81% 88%,50% 100%,19% 88%,5% 45%,39% 69%,26% 33%) }
+.manual .star:after { background:radial-gradient(circle,#fffeaf 30%,#ff952c 31%); clip-path:polygon(50% 0,60% 34%,88% 12%,66% 40%,100% 50%,66% 60%,88% 88%,60% 66%,50% 100%,40% 66%,12% 88%,34% 60%,0 50%,34% 40%,12% 12%,40% 34%) }
+.manual .shield:after { background:linear-gradient(90deg,#a0ffc1 50%,#30bb8b 50%); clip-path:polygon(50% 0,90% 12%,90% 48%,80% 75%,50% 100%,20% 75%,10% 48%,10% 12%) }
+.manual .spell .ruler:after { height:5.5cqw; transform:rotate(-39deg); background:repeating-linear-gradient(90deg,#122444 0 2px,transparent 2px 6px) 3px 0/100% 6px no-repeat,#ffcf62; border:2px solid #ffcf62 }
+.manual .ring:after { background:radial-gradient(circle at 33% 50%,transparent 2.8cqw,#6ef7b7 2.8cqw 4.1cqw,transparent 4.1cqw),radial-gradient(circle at 67% 50%,transparent 2.8cqw,#65ede1 2.8cqw 4.1cqw,transparent 4.1cqw) }
+.manual .combo { text-align:center; color:var(--paper); background:#1f244b; margin:7cqw 0; padding:4cqw 1cqw; border:4px double var(--gold) }
+.manual .combo code { font:5.6cqw/1.6 monospace; display:block }
+.manual .combo b { display:block; font:900 10cqw/1.6 monospace; color:var(--gold); letter-spacing:.14em }
+.manual .combo em { font-style:normal; color:#80ffe1 }
+.manual .combo b+code { border-top:1px dashed #fff1cd66; margin-top:3cqw; padding-top:3cqw }
+.manual .qa { font-size:5.6cqw; line-height:1.5 }
+.manual .qa :is(dt,dd) { position:relative; margin-left:11cqw; min-height:9cqw }
+.manual .qa dt { color:var(--red); font-weight:800; margin-top:5cqw }
+.manual .qa dd { margin-top:2.5cqw }
+.manual .qa :is(dt,dd):before { position:absolute; left:-11cqw; width:9cqw; height:9cqw; text-align:center; background:var(--red); color:var(--paper); font:bold 6cqw/9cqw monospace; content:"Q" }
+.manual .qa dd:before { background:var(--sea); content:"A" }
+.manual .last .end { margin:11cqw auto 8cqw; color:var(--gold); font-size:7cqw }
+.manual .last .mage { font-size:3px; font-size:round(nearest,1.45cqw,1px) }
+.manual .last p { padding:6cqw 7cqw 5cqw; font-size:6cqw; text-wrap:balance }
+.manual .last strong { display:inline-block; border:2px solid; padding:1.4cqw 8cqw; font:bold 8cqw/1.3 monospace; color:var(--gold) }
+.manual .credits { position:absolute; bottom:15px; left:2px; right:2px; font:5.6cqw/1.6 Arial,sans-serif; letter-spacing:-.035em }
+.manual .credits b { font:bold 7.4cqw/1.5 monospace; letter-spacing:.2em }
+.manual .pad { margin:12px auto 0; max-width:314px; text-align:center; color:#f6e7bc }
+.manual .pad>div { display:none; grid-template-columns:1fr 70px 1fr; align-items:center; gap:5px }
+#pg1:checked~.pad .s1,#pg2:checked~.pad .s2,#pg3:checked~.pad .s3,#pg4:checked~.pad .s4,
+#pg5:checked~.pad .s5,#pg6:checked~.pad .s6,#pg7:checked~.pad .s7,#pg8:checked~.pad .s8 { display:grid }
+.manual .pad label {
+  cursor:pointer; padding:8px 0; color:#201f38; background:var(--gold);
+  font:bold 14px/20px system-ui,sans-serif; border-radius:4px; box-shadow:0 3px #a45232,0 5px #101524;
+  user-select:none; touch-action:manipulation
+}
+.manual .pad label:first-child,.manual .pad label.thin:nth-child(2) { background:#fff1d1; box-shadow:0 3px #b5a17e,0 5px #101524 }
+.manual .pad label:hover { filter:brightness(1.1) }
+.manual .pad label:active { transform:translateY(2px) }
+.manual .pad b { font:bold 14px/1 monospace }
+.manual input:focus-visible~.pad { outline:2px solid #7be4d3; outline-offset:6px }
+.manual .thin { display:none }
+@media(min-width:600px) {
+  .manual :is(#pg3,#pg5,#pg7):not(:checked),
+  .manual input:has(+ :is(#pg3,#pg5,#pg7):checked) { display:none }
+}
+@media(max-width:599px) {
+  .manual .stage { max-width:var(--page-width,216px); aspect-ratio:10 / 19; overflow:hidden; border-radius:4px; box-shadow:1px 3px #aca083,2px 4px #fff2cf,2px 9px 18px #060a17a6 }
+  .manual .leaf { width:100% }
+  .manual .book,#pg1:checked~.stage .book { transform:translateX(-50%) }
+  :is(#pg2,#pg4,#pg6,#pg8):checked~.stage .book { transform:translateX(50%) }
+  .manual .pad .wide,.manual .pad b span { display:none }
+  .manual .thin { display:block }
+}
+
+@media(prefers-reduced-motion:reduce) {
+  .manual .book,.manual .leaf,.manual .corner:after { transition:none }
+}
+
+.mage i:nth-child(1) { color:#181733; box-shadow:25em 9em,24em 10em,26em 10em,23em 11em,27em 11em,23em 12em,28em 12em,24em 13em,28em 13em,23em 14em,27em 14em,24em 15em,26em 15em,23em 16em,24em 16em,26em 16em,27em 16em,24em 17em,26em 17em,24em 18em,26em 18em,24em 19em,26em 19em,24em 20em,26em 20em,24em 21em,26em 21em,24em 22em,26em 22em,24em 23em,26em 23em,24em 24em,26em 24em,24em 25em,26em 25em,24em 26em,26em 26em,24em 27em,26em 27em,24em 28em,26em 28em,24em 29em,26em 29em,24em 30em,26em 30em,24em 31em,25em 31em,26em 31em,16em 0em,17em 0em,18em 0em,19em 0em,13em 1em,14em 1em,15em 1em,19em 1em,11em 2em,12em 2em,19em 2em,20em 2em,10em 3em,17em 3em,20em 3em,9em 4em,17em 4em,18em 4em,20em 4em,8em 5em,17em 5em,19em 5em,20em 5em,7em 6em,18em 6em,20em 6em,7em 7em,18em 7em,19em 7em,21em 7em,6em 8em,18em 8em,20em 8em,6em 9em,18em 9em,4em 10em,5em 10em,19em 10em,20em 10em,2em 11em,3em 11em,21em 11em,22em 11em,1em 12em,0em 13em,8em 13em,9em 13em,10em 13em,11em 13em,12em 13em,13em 13em,14em 13em,15em 13em,16em 13em,17em 13em,18em 13em,19em 13em,20em 13em,1em 14em,2em 14em,3em 14em,4em 14em,5em 14em,6em 14em,9em 14em,10em 14em,11em 14em,13em 14em,14em 14em,15em 14em,16em 14em,18em 14em,19em 14em,21em 14em,22em 14em,6em 15em,9em 15em,10em 15em,11em 15em,13em 15em,14em 15em,15em 15em,16em 15em,18em 15em,19em 15em,5em 16em,6em 16em,9em 16em,10em 16em,11em 16em,12em 16em,13em 16em,14em 16em,15em 16em,16em 16em,17em 16em,18em 16em,19em 16em,3em 17em,4em 17em,7em 17em,10em 17em,11em 17em,12em 17em,13em 17em,14em 17em,15em 17em,16em 17em,17em 17em,18em 17em,2em 18em,6em 18em,8em 18em,9em 18em,10em 18em,18em 18em,1em 19em,5em 19em,7em 19em,10em 19em,17em 19em,19em 19em,20em 19em,0em 20em,3em 20em,4em 20em,7em 20em,10em 20em,17em 20em,21em 20em,22em 20em,23em 20em,1em 21em,2em 21em,4em 21em,8em 21em,9em 21em,17em 21em,3em 22em,7em 22em,17em 22em,19em 22em,20em 22em,23em 22em,2em 23em,7em 23em,18em 23em,21em 23em,22em 23em,2em 24em,6em 24em,10em 24em,18em 24em,1em 25em,6em 25em,10em 25em,19em 25em,0em 26em,7em 26em,8em 26em,20em 26em,0em 27em,20em 27em,1em 28em,2em 28em,8em 28em,9em 28em,10em 28em,11em 28em,12em 28em,13em 28em,14em 28em,15em 28em,16em 28em,17em 28em,18em 28em,19em 28em,20em 28em,3em 29em,4em 29em,8em 29em,13em 29em,18em 29em,2em 30em,9em 30em,13em 30em,19em 30em,2em 31em,3em 31em,4em 31em,5em 31em,6em 31em,7em 31em,8em 31em,9em 31em,13em 31em,14em 31em,15em 31em,16em 31em,17em 31em,18em 31em,19em 31em }
+.mage i:nth-child(2) { color:#fff3a6; box-shadow:25em 10em,24em 11em,26em 11em,25em 15em,25em 17em,8em 8em,9em 8em,12em 14em,17em 14em,8em 19em,9em 19em,21em 21em,7em 24em,8em 24em }
+.mage i:nth-child(3) { color:#bd2d3b; box-shadow:25em 11em,26em 12em,26em 13em,4em 18em,5em 18em,2em 19em,3em 19em,4em 19em,11em 19em,12em 19em,13em 19em,14em 19em,15em 19em,16em 19em,1em 20em,2em 20em }
+.mage i:nth-child(4) { color:#3560a2; box-shadow:22em 12em,16em 4em,15em 5em,14em 6em,17em 6em,13em 7em,18em 10em,13em 11em,14em 11em,15em 11em,16em 11em,17em 11em,8em 12em,9em 12em,10em 12em,11em 12em,12em 12em,13em 12em,1em 13em,2em 13em,3em 13em,4em 13em,7em 16em,6em 19em,18em 19em,15em 20em,16em 20em,7em 21em,10em 21em,11em 21em,18em 21em,19em 21em,20em 21em,6em 22em,10em 22em,15em 22em,8em 23em,9em 23em,14em 23em,15em 23em,12em 24em,13em 24em,14em 24em,4em 25em,11em 25em,12em 25em,13em 25em,14em 25em,3em 26em,4em 26em,10em 26em,11em 26em,12em 26em,18em 26em,3em 27em,8em 27em,9em 27em,10em 27em }
+.mage i:nth-child(5) { color:#ffbf3e; box-shadow:24em 12em,27em 12em,24em 14em,26em 14em,25em 16em,25em 18em,25em 20em,25em 21em,25em 22em,25em 24em,25em 25em,25em 27em,25em 28em,25em 29em,20em 7em,7em 8em,10em 8em,11em 8em,12em 8em,13em 8em,14em 8em,15em 8em,16em 8em,17em 8em,7em 9em,9em 9em,10em 9em,11em 9em,12em 9em,13em 9em,14em 9em,16em 9em,12em 15em,17em 15em,7em 18em,16em 18em,17em 18em,8em 20em,9em 20em,22em 21em,23em 21em,9em 24em,7em 25em,5em 30em,6em 30em,17em 30em }
+.mage i:nth-child(6) { color:#ff6643; box-shadow:25em 12em,25em 13em,25em 14em,8em 9em,15em 9em,17em 9em,5em 17em,6em 17em,3em 18em,11em 18em,12em 18em,13em 18em,14em 18em,15em 18em }
+.mage i:nth-child(7) { color:#332967; box-shadow:22em 13em,23em 13em,15em 3em,15em 4em,16em 5em,15em 6em,16em 6em,14em 7em,15em 7em,16em 7em,17em 7em,14em 12em,15em 12em,16em 12em,17em 12em,18em 12em,19em 12em,20em 12em,21em 12em,5em 13em,6em 13em,7em 13em,21em 13em,7em 14em,8em 14em,7em 15em,8em 15em,8em 16em,8em 17em,9em 17em,11em 20em,12em 20em,13em 20em,14em 20em,16em 21em,16em 22em,16em 23em,17em 23em,5em 24em,15em 24em,5em 25em,15em 25em,16em 25em,5em 26em,6em 26em,9em 26em,13em 26em,14em 26em,15em 26em,16em 26em,17em 26em,1em 27em,4em 27em,5em 27em,6em 27em,7em 27em,11em 27em,12em 27em,13em 27em,14em 27em,15em 27em,16em 27em,17em 27em,18em 27em,19em 27em,3em 28em,4em 28em,5em 28em,6em 28em,7em 28em }
+.mage i:nth-child(8) { color:#fffbe0; box-shadow:27em 13em }
+.mage i:nth-child(9) { color:#984736; box-shadow:25em 19em,25em 23em,25em 26em,25em 30em,21em 22em,22em 22em,8em 25em,9em 25em,5em 29em,6em 29em,7em 29em,14em 29em,15em 29em,16em 29em,17em 29em,3em 30em,4em 30em,7em 30em,8em 30em,14em 30em,15em 30em,16em 30em,18em 30em }
+.mage i:nth-child(10) { color:#b3ffe3; box-shadow:16em 1em,13em 2em,14em 2em,11em 3em,10em 4em,9em 5em,8em 6em,6em 10em,4em 11em }
+.mage i:nth-child(11) { color:#40d7ba; box-shadow:17em 1em,18em 1em,15em 2em,18em 2em,12em 3em,13em 3em,11em 4em,12em 4em,19em 4em,10em 5em,11em 5em,9em 6em,10em 6em,8em 7em,7em 10em,8em 10em,17em 10em,5em 11em,6em 11em,7em 11em,20em 11em,2em 12em,3em 12em,4em 12em,5em 12em,5em 20em,6em 20em,20em 20em,5em 21em,12em 21em,13em 21em,4em 22em,11em 22em,12em 22em,3em 23em,4em 23em,10em 23em,11em 23em,11em 24em,2em 25em,1em 26em }
+.mage i:nth-child(12) { color:#148a96; box-shadow:16em 2em,17em 2em,14em 3em,16em 3em,18em 3em,19em 3em,13em 4em,14em 4em,12em 5em,13em 5em,14em 5em,11em 6em,12em 6em,13em 6em,9em 7em,10em 7em,11em 7em,12em 7em,9em 10em,10em 10em,11em 10em,12em 10em,13em 10em,14em 10em,15em 10em,16em 10em,8em 11em,9em 11em,10em 11em,11em 11em,12em 11em,18em 11em,19em 11em,6em 12em,7em 12em,18em 20em,19em 20em,6em 21em,14em 21em,15em 21em,5em 22em,8em 22em,9em 22em,13em 22em,14em 22em,5em 23em,6em 23em,12em 23em,13em 23em,3em 24em,4em 24em,16em 24em,17em 24em,3em 25em,17em 25em,18em 25em,2em 26em,19em 26em,2em 27em }
+.logo i:nth-child(1) { color:#fffbe0; box-shadow:1em 0em,2em 0em,3em 0em,6em 0em,7em 0em,8em 0em,9em 0em,13em 0em,14em 0em,15em 0em,16em 0em,19em 0em,20em 0em,21em 0em,24em 0em,25em 0em,28em 0em,30em 0em,31em 0em,33em 0em,34em 0em,36em 0em,37em 0em,43em 0em,44em 0em,45em 0em }
+.logo i:nth-child(2) { color:#fff3a6; box-shadow:0em 1em,1em 1em,3em 1em,4em 1em,0em 2em,1em 2em,3em 2em,4em 2em,6em 1em,7em 1em,9em 1em,10em 1em,6em 2em,7em 2em,9em 2em,10em 2em,12em 1em,13em 1em,12em 2em,13em 2em,18em 1em,19em 1em,21em 1em,22em 1em,18em 2em,19em 2em,21em 2em,22em 2em,24em 1em,25em 1em,26em 1em,28em 1em,24em 2em,25em 2em,26em 2em,28em 2em,30em 1em,31em 1em,33em 1em,34em 1em,30em 2em,31em 2em,33em 2em,34em 2em,36em 1em,37em 1em,36em 2em,37em 2em,42em 1em,43em 1em,45em 1em,46em 1em,42em 2em,43em 2em,45em 2em,46em 2em }
+.logo i:nth-child(3) { color:#ffbf3e; box-shadow:0em 3em,1em 3em,2em 3em,3em 3em,4em 3em,0em 4em,1em 4em,3em 4em,4em 4em,0em 5em,1em 5em,3em 5em,4em 5em,6em 3em,7em 3em,8em 3em,9em 3em,6em 4em,7em 4em,8em 4em,9em 4em,6em 5em,7em 5em,9em 5em,10em 5em,12em 3em,13em 3em,12em 4em,13em 4em,12em 5em,13em 5em,18em 3em,19em 3em,20em 3em,21em 3em,22em 3em,18em 4em,19em 4em,21em 4em,22em 4em,18em 5em,19em 5em,21em 5em,22em 5em,24em 3em,25em 3em,26em 3em,27em 3em,28em 3em,24em 4em,26em 4em,27em 4em,28em 4em,24em 5em,26em 5em,27em 5em,28em 5em,30em 3em,31em 3em,33em 3em,34em 3em,30em 4em,31em 4em,33em 4em,34em 4em,30em 5em,31em 5em,33em 5em,34em 5em,36em 3em,37em 3em,36em 4em,37em 4em,36em 5em,37em 5em,42em 3em,43em 3em,44em 3em,45em 3em,46em 3em,42em 4em,43em 4em,45em 4em,46em 4em,42em 5em,43em 5em,45em 5em,46em 5em }
+.logo i:nth-child(4) { color:#ff6643; box-shadow:0em 6em,1em 6em,3em 6em,4em 6em,6em 6em,7em 6em,9em 6em,10em 6em,13em 6em,14em 6em,15em 6em,16em 6em,18em 6em,19em 6em,21em 6em,22em 6em,24em 6em,27em 6em,28em 6em,31em 6em,32em 6em,33em 6em,36em 6em,37em 6em,38em 6em,39em 6em,40em 6em,42em 6em,43em 6em,45em 6em,46em 6em }
+</style>
+</main>
+</body>
+</html>
